@@ -1,0 +1,426 @@
+(function () {
+  'use strict';
+
+  const html = document.documentElement;
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const projectsGrid = document.getElementById('projects-grid');
+  const projectCountEl = document.getElementById('project-count');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const yearNowEl = document.getElementById('year-now');
+
+  // Modal elements
+  const modal = document.getElementById('case-study-modal');
+  const modalPanel = document.getElementById('modal-panel');
+  const modalCloseBtn = document.getElementById('modal-close');
+  const modalCategory = document.getElementById('modal-category');
+  const modalTitle = document.getElementById('modal-title');
+  const modalProblem = document.getElementById('modal-problem');
+  const modalSolution = document.getElementById('modal-solution');
+  const modalHighlights = document.getElementById('modal-highlights');
+  const modalArchitectureWrap = document.getElementById('modal-architecture-wrap');
+  const modalArchitecture = document.getElementById('modal-architecture');
+  const modalStack = document.getElementById('modal-stack');
+  const modalLinks = document.getElementById('modal-links');
+
+  const toastContainer = document.getElementById('toast-container');
+
+  let allProjects = [];
+  let activeFilter = 'All';
+
+  if (yearNowEl) {
+    yearNowEl.textContent = String(new Date().getFullYear());
+  }
+
+  // 1. Theme Toggle
+  function updateThemeButtonState() {
+    if (!themeToggleBtn) return;
+    const isDark = html.classList.contains('dark');
+    themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+  }
+
+  if (themeToggleBtn) {
+    updateThemeButtonState();
+    themeToggleBtn.addEventListener('click', function () {
+      const isDark = html.classList.toggle('dark');
+      try {
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      } catch (e) {
+        // Ignore storage errors in private browsing
+      }
+      updateThemeButtonState();
+    });
+  }
+
+  // 2. Mobile Navigation Drawer
+  function closeMobileMenu() {
+    if (!mobileMenu || !mobileMenuBtn) return;
+    mobileMenu.classList.add('hidden');
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', function () {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+      link.addEventListener('click', closeMobileMenu);
+    });
+  }
+
+  // 3. Toast Notification
+  function showToast(message) {
+    if (!toastContainer) return;
+    const toast = document.createElement('div');
+    toast.className =
+      'animate-fade-up pointer-events-auto flex items-center gap-2 px-3.5 py-2 rounded-lg border border-emerald-500/30 bg-slate-900 text-slate-100 dark:bg-surface-dark text-xs font-mono shadow-lg';
+    toast.innerHTML =
+      '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>' +
+      escapeHtml(message) +
+      '</span>';
+    toastContainer.appendChild(toast);
+
+    setTimeout(function () {
+      toast.style.opacity = '0';
+      toast.style.transition = 'opacity 180ms ease';
+      setTimeout(function () {
+        toast.remove();
+      }, 200);
+    }, 2200);
+  }
+
+  // 4. One-Click Copy Buttons
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () {
+          showToast('Copied ' + (label || text) + '!');
+        },
+        function () {
+          fallbackCopy(text, label);
+        }
+      );
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+
+  function fallbackCopy(text, label) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      showToast('Copied ' + (label || text) + '!');
+    } catch (e) {
+      showToast('Copy failed — please copy manually');
+    }
+    document.body.removeChild(textarea);
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const value = btn.getAttribute('data-copy') || '';
+      const label = btn.getAttribute('data-label') || 'value';
+      if (value) {
+        copyText(value, label);
+      }
+    });
+  });
+
+  // 5. HTML Escaping Helper
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // 6. Wireframe Preview Placeholder (when project.image is empty)
+  function renderPreviewGraphic(project) {
+    if (project.image) {
+      return (
+        '<img src="' +
+        escapeHtml(project.image) +
+        '" alt="' +
+        escapeHtml(project.title) +
+        ' preview" loading="lazy" class="w-full h-full object-cover" />'
+      );
+    }
+
+    const typeLabel =
+      project.previewType === 'desktop'
+        ? 'desktop-suite.py'
+        : project.previewType === 'bot'
+        ? 'telegram-webhook.ts'
+        : project.previewType === 'plugin'
+        ? 'woocommerce-hooks.php'
+        : project.previewType === 'video'
+        ? 'product-demo.aep'
+        : project.previewType === 'motion'
+        ? 'motion-timeline.prproj'
+        : 'dashboard-app.tsx';
+
+    const isVideoPreview =
+      project.previewType === 'video' || project.previewType === 'motion';
+
+    const middleBlock = isVideoPreview
+      ? '<div class="space-y-2 my-auto py-2">' +
+          '<div class="flex items-center gap-2">' +
+            '<span class="w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-[9px] text-cyan-500">&#9654;</span>' +
+            '<div class="h-2 flex-1 rounded bg-slate-300/70 dark:bg-white/[0.08] overflow-hidden">' +
+              '<div class="h-full w-2/3 bg-cyan-500/50"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid grid-cols-4 gap-1.5">' +
+            '<div class="h-2 col-span-2 rounded bg-emerald-500/25 border border-emerald-500/30"></div>' +
+            '<div class="h-2 col-span-1 rounded bg-cyan-500/20 border border-cyan-500/30"></div>' +
+            '<div class="h-2 col-span-1 rounded bg-slate-300/60 dark:bg-white/[0.06]"></div>' +
+          '</div>' +
+        '</div>'
+      : '<div class="space-y-2 my-auto py-2">' +
+          '<div class="h-2.5 w-3/5 rounded bg-emerald-500/20 border border-emerald-500/30"></div>' +
+          '<div class="h-2 w-4/5 rounded bg-slate-300/70 dark:bg-white/[0.07]"></div>' +
+          '<div class="h-2 w-2/3 rounded bg-slate-300/50 dark:bg-white/[0.05]"></div>' +
+        '</div>';
+
+    return (
+      '<div class="w-full h-full flex flex-col justify-between p-4 bg-slate-100/70 dark:bg-canvas-dark/90 select-none">' +
+        '<div class="flex items-center justify-between">' +
+          '<div class="flex items-center gap-1.5">' +
+            '<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-white/15"></span>' +
+            '<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-white/15"></span>' +
+            '<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-white/15"></span>' +
+          '</div>' +
+          '<span class="text-[10px] font-mono text-slate-400 dark:text-slate-500">' + escapeHtml(typeLabel) + '</span>' +
+        '</div>' +
+        middleBlock +
+        '<div class="flex items-center justify-between text-[10px] font-mono text-slate-400 dark:text-slate-500">' +
+          '<span>' + escapeHtml(project.deliverable || 'Production Build') + '</span>' +
+          '<span class="text-emerald-600 dark:text-emerald-400">' + (isVideoPreview ? 'Reel / Video Ready' : 'Screenshot / GIF Ready') + '</span>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  // 7. Render Projects Grid
+  function renderProjects(filterCategory) {
+    if (!projectsGrid) return;
+
+    const filtered =
+      filterCategory === 'All'
+        ? allProjects
+        : allProjects.filter(function (p) {
+            return p.category === filterCategory;
+          });
+
+    if (projectCountEl) {
+      projectCountEl.textContent =
+        'Showing ' + filtered.length + ' of ' + allProjects.length + ' projects';
+    }
+
+    if (filtered.length === 0) {
+      projectsGrid.innerHTML =
+        '<div class="col-span-full py-12 text-center text-sm font-mono text-slate-500">No projects in this category yet.</div>';
+      return;
+    }
+
+    projectsGrid.innerHTML = filtered
+      .map(function (project) {
+        const stackHtml = (project.stack || [])
+          .map(function (tech) {
+            return '<span class="tag-badge">' + escapeHtml(tech) + '</span>';
+          })
+          .join('');
+
+        const githubLink = project.githubUrl
+          ? '<a href="' +
+            escapeHtml(project.githubUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">GitHub / Code &nearr;</a>'
+          : '';
+
+        const liveLink = project.liveUrl
+          ? '<a href="' +
+            escapeHtml(project.liveUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Live Demo &nearr;</a>'
+          : '';
+
+        const videoLink = project.videoUrl
+          ? '<a href="' +
+            escapeHtml(project.videoUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors">Watch Video &nearr;</a>'
+          : '';
+
+        return (
+          '<article class="card-surface rounded-xl overflow-hidden flex flex-col justify-between">' +
+            '<div>' +
+              '<div class="h-36 border-b border-slate-200/80 dark:border-white/[0.06] overflow-hidden">' +
+                renderPreviewGraphic(project) +
+              '</div>' +
+              '<div class="p-6">' +
+                '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+                  '<span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">' + escapeHtml(project.category) + '</span>' +
+                  '<span class="text-[11px] font-mono text-slate-400 dark:text-slate-500">' + escapeHtml(project.year || '') + '</span>' +
+                '</div>' +
+                '<h3 class="text-lg font-semibold text-slate-900 dark:text-white leading-snug">' +
+                  escapeHtml(project.title) +
+                '</h3>' +
+                '<div class="mt-4 space-y-2.5 text-sm leading-relaxed">' +
+                  '<p class="text-slate-600 dark:text-slate-400"><span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-500 mr-1.5">Problem:</span>' + escapeHtml(project.problem) + '</p>' +
+                  '<p class="text-slate-700 dark:text-slate-300"><span class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mr-1.5">Solution:</span>' + escapeHtml(project.solution) + '</p>' +
+                '</div>' +
+                '<div class="mt-4 flex flex-wrap gap-1.5">' + stackHtml + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="px-6 py-3.5 border-t border-slate-200/80 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-3 bg-slate-50/60 dark:bg-white/[0.015]">' +
+              '<div class="flex items-center gap-4">' +
+                githubLink +
+                liveLink +
+                videoLink +
+              '</div>' +
+              '<button type="button" data-case-study="' + escapeHtml(project.id) + '" class="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">Case Study &rarr;</button>' +
+            '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    projectsGrid.querySelectorAll('[data-case-study]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const id = btn.getAttribute('data-case-study');
+        if (id) openModal(id);
+      });
+    });
+  }
+
+  // 8. Filter Pills
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeFilter = btn.getAttribute('data-filter') || 'All';
+      filterButtons.forEach(function (b) {
+        const isSelected = b === btn;
+        b.classList.toggle('active', isSelected);
+        b.setAttribute('aria-selected', String(isSelected));
+      });
+      renderProjects(activeFilter);
+    });
+  });
+
+  // 9. Case Study Modal
+  function openModal(projectId) {
+    const project = allProjects.find(function (p) {
+      return p.id === projectId;
+    });
+    if (!project || !modal) return;
+
+    modalCategory.textContent = project.category + (project.year ? ' • ' + project.year : '');
+    modalTitle.textContent = project.title;
+    modalProblem.textContent = project.problem;
+    modalSolution.textContent = project.solution;
+
+    modalHighlights.innerHTML = (project.highlights || [])
+      .map(function (item) {
+        return (
+          '<li class="flex items-start gap-2.5">' +
+            '<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>' +
+            '<span>' + escapeHtml(item) + '</span>' +
+          '</li>'
+        );
+      })
+      .join('');
+
+    if (project.architecture) {
+      modalArchitectureWrap.classList.remove('hidden');
+      modalArchitecture.textContent = project.architecture;
+    } else {
+      modalArchitectureWrap.classList.add('hidden');
+    }
+
+    modalStack.innerHTML = (project.stack || [])
+      .map(function (tech) {
+        return '<span class="stack-pill">' + escapeHtml(tech) + '</span>';
+      })
+      .join('');
+
+    let linksHtml = '';
+    if (project.githubUrl) {
+      linksHtml +=
+        '<a href="' +
+        escapeHtml(project.githubUrl) +
+        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-white/[0.12] text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/25 transition-colors">GitHub / Code &nearr;</a>';
+    }
+    if (project.liveUrl) {
+      linksHtml +=
+        '<a href="' +
+        escapeHtml(project.liveUrl) +
+        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">Live Demo &nearr;</a>';
+    }
+    if (project.videoUrl) {
+      linksHtml +=
+        '<a href="' +
+        escapeHtml(project.videoUrl) +
+        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-colors">Watch Video &nearr;</a>';
+    }
+    modalLinks.innerHTML = linksHtml;
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    if (modalCloseBtn) modalCloseBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener('click', closeModal);
+  }
+
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (modalPanel && !modalPanel.contains(e.target)) {
+        closeModal();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeModal();
+      closeMobileMenu();
+    }
+  });
+
+  // 10. Load projects.json
+  fetch('./projects.json')
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      if (!Array.isArray(data)) throw new Error('Invalid JSON structure');
+      allProjects = data;
+      renderProjects(activeFilter);
+    })
+    .catch(function () {
+      if (projectsGrid) {
+        projectsGrid.innerHTML =
+          '<div class="col-span-full p-6 rounded-xl border border-amber-500/30 bg-amber-500/5 text-sm text-slate-600 dark:text-slate-300 font-mono">' +
+          'Could not load <code class="text-emerald-500">projects.json</code>. If previewing locally, run a static server (e.g. <code>python -m http.server 8000</code>) instead of opening via <code>file://</code>.' +
+          '</div>';
+      }
+    });
+})();

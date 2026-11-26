@@ -1,0 +1,124 @@
+[
+  {
+    "id": "ecom-catalog-seo-suite",
+    "title": "Automated E-Commerce Catalog & SEO Desktop Suite",
+    "category": "Python & Automation",
+    "year": "2026",
+    "deliverable": "Desktop App & API Pipeline",
+    "problem": "Merchants wasted 15+ hours/week normalizing supplier CSVs, deduplicating SKUs, and writing SEO metadata before store imports.",
+    "solution": "Built a cross-platform Python desktop suite that ingests raw supplier feeds, validates SKUs, generates structured SEO fields, and pushes clean batches via REST API.",
+    "stack": ["Python", "REST API", "Data Processing", "Desktop UI"],
+    "highlights": [
+      "Automated multi-format CSV/XLSX ingestion with schema validation and SKU deduplication.",
+      "Batch REST API uploader with exponential backoff, rate-limit handling, and resume-on-error logs.",
+      "Rule-based + template SEO title/meta generator cutting catalog onboarding time by ~85%."
+    ],
+    "architecture": "Python worker pipeline -> SQLite local state -> Async REST client -> Packaged desktop executable",
+    "image": "",
+    "previewType": "desktop",
+    "githubUrl": "https://github.com/HasanMfar/ecom-catalog-suite",
+    "liveUrl": ""
+  },
+  {
+    "id": "ai-product-image-matcher",
+    "title": "AI-Powered Product Image Organizer & Matcher",
+    "category": "Web Apps & Bots",
+    "year": "2026",
+    "deliverable": "Full-Stack Web Application",
+    "problem": "E-commerce teams had thousands of unorganized product photos with mismatched filenames that failed to map to catalog SKUs.",
+    "solution": "Created a web dashboard that compresses images with Sharp, extracts visual/text attributes via an LLM API, and auto-matches assets to product records.",
+    "stack": ["React", "Node.js", "Express", "Sharp", "LLM API"],
+    "highlights": [
+      "High-throughput Sharp pipeline resizing and converting bulk uploads to WebP with EXIF stripping.",
+      "Vision/LLM classification queue matching unlabelled product shots to SKU attributes with confidence scores.",
+      "Interactive React review grid allowing one-click approval and bulk ZIP/JSON export."
+    ],
+    "architecture": "React SPA -> Express API -> Sharp worker queue -> LLM Vision endpoint -> Organized asset store",
+    "image": "",
+    "previewType": "webapp",
+    "githubUrl": "https://github.com/HasanMfar/ai-image-matcher",
+    "liveUrl": "https://demo.hasan.dev/image-matcher"
+  },
+  {
+    "id": "telegram-shop-order-bot",
+    "title": "Full-Featured Telegram Shop Bot & Order Manager",
+    "category": "Web Apps & Bots",
+    "year": "2025",
+    "deliverable": "Production Bot & Webhook Backend",
+    "problem": "Niche merchants needed a frictionless storefront inside Telegram without forcing buyers through clunky mobile web checkouts.",
+    "solution": "Engineered a TypeScript Telegram bot with inline catalog browsing, persistent carts, webhook order notifications, and an admin status workflow.",
+    "stack": ["Node.js", "TypeScript", "Telegram Bot API", "Webhooks"],
+    "highlights": [
+      "Zero-reload inline keyboard navigation for categories, variants, cart quantities, and checkout.",
+      "Idempotent webhook handlers for instant payment verification and automated order status updates.",
+      "Admin command suite for inventory toggling, broadcast alerts, and CSV order exports."
+    ],
+    "architecture": "Telegram Webhook -> TypeScript/Node.js router -> Session/Order DB -> Admin notification channel",
+    "image": "",
+    "previewType": "bot",
+    "githubUrl": "https://github.com/HasanMfar/telegram-shop-bot",
+    "liveUrl": ""
+  },
+  {
+    "id": "woocommerce-quoting-otp-plugins",
+    "title": "Custom WooCommerce Quoting & OTP Auth Plugins",
+    "category": "WordPress & WooCommerce",
+    "year": "2025",
+    "deliverable": "Custom WordPress Plugins",
+    "problem": "B2B WooCommerce stores needed passwordless OTP login and a custom RFQ (Request-for-Quote) cart flow without bloated third-party plugins.",
+    "solution": "Developed two lightweight, hook-driven WordPress plugins: an instant OTP authentication module and a custom WooCommerce quote-to-invoice workflow.",
+    "stack": ["PHP", "WordPress Hooks", "WooCommerce", "Custom UI"],
+    "highlights": [
+      "Clean WooCommerce action/filter integration preserving theme compatibility and Core Web Vitals.",
+      "Rate-limited OTP verification with transient storage, nonce protection, and sanitized AJAX endpoints.",
+      "One-click admin conversion from customer quote requests to payable WooCommerce orders."
+    ],
+    "architecture": "WordPress Hook Layer -> Nonce-verified AJAX -> WooCommerce Order API -> Lightweight Vanilla JS UI",
+    "image": "",
+    "previewType": "plugin",
+    "githubUrl": "https://github.com/HasanMfar/woo-quoting-otp-plugins",
+    "liveUrl": ""
+  },
+  {
+    "id": "saas-ui-motion-package",
+    "title": "SaaS Product Launch & UI Motion Graphics Package",
+    "category": "Video & Motion",
+    "year": "2026",
+    "deliverable": "60s Launch Video & UI Motion Kit",
+    "problem": "A SaaS founder needed a crisp product launch video showing complex dashboard workflows without a sluggish screen recording.",
+    "solution": "Designed a 60-second animated UI walkthrough with custom After Effects callouts, kinetic typography, and tight sound design.",
+    "stack": ["After Effects", "Premiere Pro", "Motion Graphics", "UI Animation", "Sound Design"],
+    "highlights": [
+      "Recreated key product screens in crisp vector/4K layers for smooth 60fps camera zooms and cursor motion.",
+      "Built modular lower-thirds, feature callouts, and transition presets reusable for future release notes.",
+      "Delivered master 16:9 launch cut plus 9:16 social cutdowns for X, Reddit, and LinkedIn."
+    ],
+    "architecture": "Figma/UI assets -> After Effects 60fps comp -> Premiere Pro edit & SFX -> Multi-aspect exports",
+    "image": "",
+    "previewType": "video",
+    "githubUrl": "",
+    "liveUrl": "",
+    "videoUrl": "https://vimeo.com/YOUR_DEMO_ID"
+  },
+  {
+    "id": "shortform-motion-pipeline",
+    "title": "High-Retention Short-Form & Motion Template Pipeline",
+    "category": "Video & Motion",
+    "year": "2025",
+    "deliverable": "MOGRT Pack & Automated Render Flow",
+    "problem": "A tech creator was spending 6+ hours per clip manually animating captions, b-roll framing, and progress overlays.",
+    "solution": "Built a custom Premiere/After Effects MOGRT system paired with FFmpeg batch scripts for fast pacing, dynamic captions, and consistent branding.",
+    "stack": ["Premiere Pro", "After Effects", "MOGRT", "FFmpeg", "Color Grading"],
+    "highlights": [
+      "Custom responsive MOGRT templates for animated hooks, code/UI overlays, and kinetic captions.",
+      "FFmpeg pre-processing scripts to normalize audio loudness (-14 LUFS) and batch-export platform variants.",
+      "Cut per-video turnaround time by ~60% while keeping frame-accurate motion polish."
+    ],
+    "architecture": "Raw footage -> FFmpeg audio/proxy prep -> Premiere Pro + MOGRT timeline -> Multi-platform export",
+    "image": "",
+    "previewType": "motion",
+    "githubUrl": "",
+    "liveUrl": "",
+    "videoUrl": "https://youtube.com/watch?v=YOUR_DEMO_ID"
+  }
+]
