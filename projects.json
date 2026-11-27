@@ -61,23 +61,23 @@
   },
   {
     "id": "telegram-shop-order-bot",
-    "title": "Full-Featured Messaging Shop Bot, Storefront & Mobile Admin",
+    "title": "Soleil Cosmetics — Storefront, @soleilshopbot & Mobile Admin",
     "category": "Web Apps & Bots",
-    "year": "2025",
-    "deliverable": "Production Bot, Next.js Storefront & Admin Console",
-    "problem": "Niche e-commerce merchants needed a frictionless storefront inside Telegram/Bale with real-time order management without forcing buyers through clunky mobile web checkouts.",
-    "solution": "Engineered a messaging commerce suite featuring inline catalog browsing, persistent carts, webhook order notifications, a Next.js storefront, and a companion mobile admin console.",
-    "stack": ["Node.js", "TypeScript", "Next.js", "Bot API", "Webhooks"],
+    "year": "2026",
+    "deliverable": "Next.js Storefront, Telegram/Bale Bot & Admin App",
+    "problem": "Niche e-commerce merchants needed a unified storefront across web and Telegram/Bale with real-time order management without forcing buyers through clunky mobile checkouts.",
+    "solution": "Engineered the soleilshop.ir Next.js storefront paired with the @soleilshopbot Telegram/Bale commerce bot, inline catalog browsing, webhook order notifications, and a mobile admin console.",
+    "stack": ["Node.js", "TypeScript", "Next.js", "Telegram Bot API", "Webhooks"],
     "highlights": [
+      "Live production storefront at soleilshop.ir synced with @soleilshopbot for seamless web and Telegram/Bale shopping.",
       "Zero-reload inline keyboard navigation for categories, product variants, cart quantities, and checkout.",
-      "Idempotent webhook handlers for instant payment verification and automated order status updates.",
-      "Dedicated admin workflow for inventory toggling, broadcast alerts, and mobile order management."
+      "Idempotent webhook handlers for instant order verification, inventory toggling, and mobile admin notifications."
     ],
-    "architecture": "Messaging Webhook -> Node.js/TypeScript Router -> Order DB & Next.js Storefront -> Mobile Admin Console",
-    "image": "",
+    "architecture": "soleilshop.ir (Next.js) + @soleilshopbot Webhook -> Node.js/TypeScript Router -> Order DB -> Mobile Admin Console",
+    "image": "./assets/soleilshop.png",
     "previewType": "bot",
     "githubUrl": "",
-    "liveUrl": ""
+    "liveUrl": "https://soleilshop.ir"
   },
   {
     "id": "nerkhnegar-woo-smart-quote",
@@ -118,6 +118,26 @@
     "previewType": "plugin",
     "githubUrl": "https://github.com/HasanMfar/razak-demo",
     "liveUrl": "https://hasanmfar.github.io/razak-demo/"
+  },
+  {
+    "id": "kebriyaco-wordpress-store",
+    "title": "Kebriya Laboratory Equipment — WordPress & WooCommerce Store",
+    "category": "WordPress & WooCommerce",
+    "year": "2026",
+    "deliverable": "Custom WordPress & WooCommerce B2B Storefront",
+    "problem": "A laboratory and industrial testing equipment manufacturer needed a fast, structured B2B WooCommerce storefront to showcase technical machinery and handle quote/order inquiries.",
+    "solution": "Built and customized the kebriyaco.ir WordPress & WooCommerce storefront with organized product categories, technical specification pages, and direct customer inquiry channels.",
+    "stack": ["WordPress", "WooCommerce", "PHP", "Custom UI", "SEO"],
+    "highlights": [
+      "Clean RTL storefront layout tailored for industrial and laboratory equipment catalogs (chambers, ovens, and testing units).",
+      "Category-driven navigation, instant product search, and integrated customer inquiry channels.",
+      "Performance-tuned WordPress setup with custom styling and mobile-responsive product pages."
+    ],
+    "architecture": "WordPress Core -> WooCommerce Catalog & Inquiry Flow -> Custom RTL Theme Layer -> Live Production Store",
+    "image": "./assets/kebriyaco.png",
+    "previewType": "plugin",
+    "githubUrl": "",
+    "liveUrl": "https://kebriyaco.ir"
   },
   {
     "id": "saas-ui-motion-package",
