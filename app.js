@@ -27,7 +27,40 @@
   const toastContainer = document.getElementById('toast-container');
 
   let allProjects = [];
-  let activeFilter = 'All';
+  let activeFilter = getInitialCategoryFromUrl();
+
+  function getInitialCategoryFromUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get('cat') || params.get('category') || '').toLowerCase().trim();
+      const map = {
+        python: 'Python & Automation',
+        automation: 'Python & Automation',
+        web: 'Web Apps & Bots',
+        bots: 'Web Apps & Bots',
+        apps: 'Web Apps & Bots',
+        wordpress: 'WordPress & WooCommerce',
+        wp: 'WordPress & WooCommerce',
+        woo: 'WordPress & WooCommerce',
+        woocommerce: 'WordPress & WooCommerce',
+        video: 'Video & Motion',
+        motion: 'Video & Motion',
+      };
+      return map[raw] || 'All';
+    } catch (e) {
+      return 'All';
+    }
+  }
+
+  function syncFilterButtons(selected) {
+    filterButtons.forEach(function (b) {
+      const isSelected = (b.getAttribute('data-filter') || 'All') === selected;
+      b.classList.toggle('active', isSelected);
+      b.setAttribute('aria-selected', String(isSelected));
+    });
+  }
+
+  syncFilterButtons(activeFilter);
 
   if (yearNowEl) {
     yearNowEl.textContent = String(new Date().getFullYear());
@@ -153,7 +186,7 @@
         escapeHtml(project.image) +
         '" alt="' +
         escapeHtml(project.title) +
-        ' preview" loading="lazy" class="w-full h-full object-cover" />'
+        ' preview" loading="lazy" class="w-full h-full object-cover object-top" />'
       );
     }
 

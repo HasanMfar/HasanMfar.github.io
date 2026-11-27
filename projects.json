@@ -1,83 +1,123 @@
 [
   {
-    "id": "ecom-catalog-seo-suite",
-    "title": "Automated E-Commerce Catalog & SEO Desktop Suite",
+    "id": "whats-up-google",
+    "title": "What's Up Google — V2Ray Subscription & Access Scanner",
     "category": "Python & Automation",
     "year": "2026",
-    "deliverable": "Desktop App & API Pipeline",
-    "problem": "Merchants wasted 15+ hours/week normalizing supplier CSVs, deduplicating SKUs, and writing SEO metadata before store imports.",
-    "solution": "Built a cross-platform Python desktop suite that ingests raw supplier feeds, validates SKUs, generates structured SEO fields, and pushes clean batches via REST API.",
-    "stack": ["Python", "REST API", "Data Processing", "Desktop UI"],
+    "deliverable": "Python CLI, Local Bridge & Browser Workbench",
+    "problem": "V2Ray subscriptions bundle dozens of nodes where Google Search, Gemini web/API, and Antigravity treat each exit IP differently, making manual testing slow and unreliable.",
+    "solution": "Built a concurrent Python diagnostic scanner (20+ parallel Xray tunnels) paired with a local bridge and browser workbench that tests each node and exports passing configs into importable tiers.",
+    "stack": ["Python", "Async / Concurrency", "Xray-core", "Browser Workbench", "CLI"],
     "highlights": [
-      "Automated multi-format CSV/XLSX ingestion with schema validation and SKU deduplication.",
-      "Batch REST API uploader with exponential backoff, rate-limit handling, and resume-on-error logs.",
-      "Rule-based + template SEO title/meta generator cutting catalog onboarding time by ~85%."
+      "Spawns isolated Xray processes per node with parallel probing (20 nodes concurrently) and structured JSON/CSV verdicts.",
+      "Automatically classifies passing configs into ready-to-import tiers (best, clean, gemini, antigravity).",
+      "Includes a zero-build static browser workbench connected to a local Python bridge with automated CI tests."
     ],
-    "architecture": "Python worker pipeline -> SQLite local state -> Async REST client -> Packaged desktop executable",
-    "image": "",
+    "architecture": "Subscription Feed -> Parallel Python/Xray Worker Pool -> Service Probes -> Tier Exporter & Web Workbench",
+    "image": "./assets/whats-up-google.png",
     "previewType": "desktop",
-    "githubUrl": "https://github.com/HasanMfar/ecom-catalog-suite",
-    "liveUrl": ""
+    "githubUrl": "https://github.com/HasanMfar/whats-up-google",
+    "liveUrl": "https://hasanmfar.github.io/whats-up-google/"
   },
   {
-    "id": "ai-product-image-matcher",
-    "title": "AI-Powered Product Image Organizer & Matcher",
+    "id": "academic-scatter-plot",
+    "title": "Academic Scatter Plot Studio (ISI / Nature-Grade Figures)",
     "category": "Web Apps & Bots",
     "year": "2026",
-    "deliverable": "Full-Stack Web Application",
-    "problem": "E-commerce teams had thousands of unorganized product photos with mismatched filenames that failed to map to catalog SKUs.",
-    "solution": "Created a web dashboard that compresses images with Sharp, extracts visual/text attributes via an LLM API, and auto-matches assets to product records.",
-    "stack": ["React", "Node.js", "Express", "Sharp", "LLM API"],
+    "deliverable": "Client-Side Scientific Web Application",
+    "problem": "Researchers often fight bloated, proprietary desktop tools like OriginLab or MATLAB just to generate publication-ready figures with error bars, regression fits, and insets.",
+    "solution": "Built a 100% client-side web studio supporting Excel/CSV/TXT import, SD error bars, R² trendlines, hysteresis/CV analytics, zoom insets, bilingual EN/FA UI, and 600-DPI PNG/SVG/LaTeX export.",
+    "stack": ["JavaScript", "HTML5 Canvas / SVG", "Excel / CSV Parsing", "LaTeX Export", "Client-Side"],
     "highlights": [
-      "High-throughput Sharp pipeline resizing and converting bulk uploads to WebP with EXIF stripping.",
-      "Vision/LLM classification queue matching unlabelled product shots to SKU attributes with confidence scores.",
-      "Interactive React review grid allowing one-click approval and bulk ZIP/JSON export."
+      "Zero-install, privacy-first browser studio—scientific datasets are processed entirely locally with no server uploads.",
+      "Supports error bars, linear/polynomial regression with R², peak finding, hysteresis arrows, log axes, and magnifier insets.",
+      "Exports crisp 600-DPI PNGs, editable SVGs, and LaTeX-ready figures with an interactive 8-step guided tutorial."
     ],
-    "architecture": "React SPA -> Express API -> Sharp worker queue -> LLM Vision endpoint -> Organized asset store",
-    "image": "",
+    "architecture": "Excel/CSV/TXT Parser -> Statistical & Curve-Fit Engine -> Interactive Canvas/SVG Renderer -> 600-DPI PNG / SVG / LaTeX Exporter",
+    "image": "./assets/academic-scatter-plot.png",
     "previewType": "webapp",
-    "githubUrl": "https://github.com/HasanMfar/ai-image-matcher",
-    "liveUrl": "https://demo.hasan.dev/image-matcher"
+    "githubUrl": "https://github.com/HasanMfar/Academic-Scatter-Plot",
+    "liveUrl": "https://hasanmfar.github.io/Academic-Scatter-Plot/"
+  },
+  {
+    "id": "arvanshare",
+    "title": "ArvanShare — Serverless Private Social Feed (Python + Android)",
+    "category": "Python & Automation",
+    "year": "2026",
+    "deliverable": "Portable Windows Python Client & Kotlin Android App",
+    "problem": "Small teams and private circles wanted a self-owned social feed for posts, comments, and media without paying for or maintaining a backend server or database.",
+    "solution": "Engineered a zero-backend architecture storing structured posts and media directly on S3-compatible object storage, complete with a portable Python Windows client and native Kotlin Android app.",
+    "stack": ["Python", "Kotlin", "Jetpack Compose", "S3 Object Storage", "Serverless"],
+    "highlights": [
+      "Race-condition-safe S3 object layout enabling multi-client sync of posts, comments, likes, and media with zero server hosting costs.",
+      "Ships both a portable Windows desktop client (Python) and a native Android app (Kotlin & Jetpack Compose).",
+      "Automated GitHub Releases and dedicated project showcase page for frictionless onboarding."
+    ],
+    "architecture": "Python Windows Client / Kotlin Android App -> Direct S3 API (Race-Safe Object Layout) -> Private Media & Feed Sync",
+    "image": "./assets/arvanshare.png",
+    "previewType": "desktop",
+    "githubUrl": "https://github.com/HasanMfar/arvanshare",
+    "liveUrl": "https://hasanmfar.github.io/arvanshare/"
   },
   {
     "id": "telegram-shop-order-bot",
-    "title": "Full-Featured Telegram Shop Bot & Order Manager",
+    "title": "Full-Featured Messaging Shop Bot, Storefront & Mobile Admin",
     "category": "Web Apps & Bots",
     "year": "2025",
-    "deliverable": "Production Bot & Webhook Backend",
-    "problem": "Niche merchants needed a frictionless storefront inside Telegram without forcing buyers through clunky mobile web checkouts.",
-    "solution": "Engineered a TypeScript Telegram bot with inline catalog browsing, persistent carts, webhook order notifications, and an admin status workflow.",
-    "stack": ["Node.js", "TypeScript", "Telegram Bot API", "Webhooks"],
+    "deliverable": "Production Bot, Next.js Storefront & Admin Console",
+    "problem": "Niche e-commerce merchants needed a frictionless storefront inside Telegram/Bale with real-time order management without forcing buyers through clunky mobile web checkouts.",
+    "solution": "Engineered a messaging commerce suite featuring inline catalog browsing, persistent carts, webhook order notifications, a Next.js storefront, and a companion mobile admin console.",
+    "stack": ["Node.js", "TypeScript", "Next.js", "Bot API", "Webhooks"],
     "highlights": [
-      "Zero-reload inline keyboard navigation for categories, variants, cart quantities, and checkout.",
+      "Zero-reload inline keyboard navigation for categories, product variants, cart quantities, and checkout.",
       "Idempotent webhook handlers for instant payment verification and automated order status updates.",
-      "Admin command suite for inventory toggling, broadcast alerts, and CSV order exports."
+      "Dedicated admin workflow for inventory toggling, broadcast alerts, and mobile order management."
     ],
-    "architecture": "Telegram Webhook -> TypeScript/Node.js router -> Session/Order DB -> Admin notification channel",
+    "architecture": "Messaging Webhook -> Node.js/TypeScript Router -> Order DB & Next.js Storefront -> Mobile Admin Console",
     "image": "",
     "previewType": "bot",
-    "githubUrl": "https://github.com/HasanMfar/telegram-shop-bot",
+    "githubUrl": "",
     "liveUrl": ""
   },
   {
-    "id": "woocommerce-quoting-otp-plugins",
-    "title": "Custom WooCommerce Quoting & OTP Auth Plugins",
+    "id": "nerkhnegar-woo-smart-quote",
+    "title": "Nerkhnegar — WooCommerce Smart Quoting & Proforma Invoice System",
     "category": "WordPress & WooCommerce",
-    "year": "2025",
-    "deliverable": "Custom WordPress Plugins",
-    "problem": "B2B WooCommerce stores needed passwordless OTP login and a custom RFQ (Request-for-Quote) cart flow without bloated third-party plugins.",
-    "solution": "Developed two lightweight, hook-driven WordPress plugins: an instant OTP authentication module and a custom WooCommerce quote-to-invoice workflow.",
-    "stack": ["PHP", "WordPress Hooks", "WooCommerce", "Custom UI"],
+    "year": "2026",
+    "deliverable": "Custom WooCommerce Plugin & Companion Android App",
+    "problem": "B2B WooCommerce stores needed an end-to-end Request-for-Quote (RFQ) and official proforma invoice workflow without bloated, slow third-party plugins.",
+    "solution": "Developed a hook-driven WooCommerce quoting and proforma invoice plugin paired with a companion Android app and an interactive live UI showcase.",
+    "stack": ["PHP", "WordPress Hooks", "WooCommerce", "Custom UI", "Android Companion"],
     "highlights": [
       "Clean WooCommerce action/filter integration preserving theme compatibility and Core Web Vitals.",
-      "Rate-limited OTP verification with transient storage, nonce protection, and sanitized AJAX endpoints.",
-      "One-click admin conversion from customer quote requests to payable WooCommerce orders."
+      "Full quote-request cart, admin pricing workflow, and one-click conversion to payable WooCommerce orders and official invoices.",
+      "Paired with a companion Android app for on-the-go quote notifications and management."
     ],
-    "architecture": "WordPress Hook Layer -> Nonce-verified AJAX -> WooCommerce Order API -> Lightweight Vanilla JS UI",
-    "image": "",
+    "architecture": "WordPress Hook Layer -> Nonce-Verified AJAX -> WooCommerce Order/Invoice Engine -> Android Companion App",
+    "image": "./assets/nerkhnegar-demo.png",
     "previewType": "plugin",
-    "githubUrl": "https://github.com/HasanMfar/woo-quoting-otp-plugins",
-    "liveUrl": ""
+    "githubUrl": "https://github.com/HasanMfar/nerkhnegar-demo",
+    "liveUrl": "https://hasanmfar.github.io/nerkhnegar-demo/"
+  },
+  {
+    "id": "razak-otp-google-auth",
+    "title": "Razak — WordPress & WooCommerce OTP + Google Auth Plugin",
+    "category": "WordPress & WooCommerce",
+    "year": "2026",
+    "deliverable": "Commercial WordPress Auth Plugin & Live Configurator",
+    "problem": "WordPress and WooCommerce sites needed modern mobile OTP login, Google OAuth, SMS 2FA, and built-in CAPTCHA with customizable branding instead of rigid default login forms.",
+    "solution": "Built the Razak authentication plugin with passwordless SMS OTP, Google Sign-In, 2FA, built-in CAPTCHA, and an interactive live theme configurator.",
+    "stack": ["PHP", "WordPress", "WooCommerce", "SMS OTP / 2FA", "Google OAuth"],
+    "highlights": [
+      "Passwordless mobile number login & registration via rate-limited SMS OTP with transient storage and nonce protection.",
+      "One-click Google OAuth login, SMS two-factor authentication, and built-in lightweight CAPTCHA.",
+      "Interactive live demo letting store owners preview styles, brand colors, and layouts before installing."
+    ],
+    "architecture": "WordPress Auth Hooks -> Rate-Limited OTP / Google OAuth Handler -> WooCommerce Session -> Customizable Modal UI",
+    "image": "./assets/razak-demo.png",
+    "previewType": "plugin",
+    "githubUrl": "https://github.com/HasanMfar/razak-demo",
+    "liveUrl": "https://hasanmfar.github.io/razak-demo/"
   },
   {
     "id": "saas-ui-motion-package",
@@ -98,7 +138,7 @@
     "previewType": "video",
     "githubUrl": "",
     "liveUrl": "",
-    "videoUrl": "https://vimeo.com/YOUR_DEMO_ID"
+    "videoUrl": ""
   },
   {
     "id": "shortform-motion-pipeline",
@@ -119,6 +159,6 @@
     "previewType": "motion",
     "githubUrl": "",
     "liveUrl": "",
-    "videoUrl": "https://youtube.com/watch?v=YOUR_DEMO_ID"
+    "videoUrl": ""
   }
 ]
