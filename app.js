@@ -27,6 +27,7 @@
   const modalVideoSlot = document.getElementById('modal-video-slot');
   const modalImageWrap = document.getElementById('modal-image-wrap');
   const modalImage = document.getElementById('modal-image');
+  const modalGalleryTabs = document.getElementById('modal-gallery-tabs');
 
   const toastContainer = document.getElementById('toast-container');
 
@@ -49,6 +50,10 @@
         woocommerce: 'WordPress & WooCommerce',
         video: 'Video & Motion',
         motion: 'Video & Motion',
+        design: 'Design & Print',
+        print: 'Design & Print',
+        brand: 'Design & Print',
+        catalog: 'Design & Print',
       };
       return map[raw] || 'All';
     } catch (e) {
@@ -190,12 +195,15 @@
   // 6. Wireframe / Animated Motion Preview (when project.image is empty)
   function renderPreviewGraphic(project) {
     if (project.image) {
+      const objectPos = project.previewType === 'design' ? 'object-center' : 'object-top';
       return (
         '<img src="' +
         escapeHtml(project.image) +
         '" alt="' +
         escapeHtml(project.title) +
-        ' preview" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]" />'
+        ' preview" loading="lazy" class="w-full h-full object-cover ' +
+        objectPos +
+        ' transition-transform duration-300 group-hover:scale-[1.03]" />'
       );
     }
 
@@ -424,12 +432,58 @@
       } else {
         clearModalVideo();
         if (modalImageWrap && modalImage) {
-          if (project.image) {
+          const gallery = Array.isArray(project.gallery) ? project.gallery : [];
+          if (gallery.length > 0) {
+            modalImage.className = 'w-full max-h-[420px] object-contain bg-slate-950/90';
+            const setGalleryActive = function (idx) {
+              const item = gallery[idx];
+              if (!item) return;
+              modalImage.src = item.src;
+              modalImage.alt = project.title + ' — ' + (item.label || 'preview');
+              if (modalGalleryTabs) {
+                modalGalleryTabs.querySelectorAll('button').forEach(function (btn, bIdx) {
+                  const active = bIdx === idx;
+                  btn.className =
+                    'px-2.5 py-1 rounded-md text-[11px] font-mono border transition-colors cursor-pointer ' +
+                    (active
+                      ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                      : 'border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-white/20');
+                });
+              }
+            };
+            if (modalGalleryTabs) {
+              modalGalleryTabs.innerHTML = gallery
+                .map(function (item, idx) {
+                  return '<button type="button" data-gallery-idx="' + idx + '">' + escapeHtml(item.label || 'View ' + (idx + 1)) + '</button>';
+                })
+                .join('');
+              modalGalleryTabs.classList.remove('hidden');
+              modalGalleryTabs.classList.add('flex');
+              modalGalleryTabs.querySelectorAll('button').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                  setGalleryActive(Number(btn.getAttribute('data-gallery-idx')) || 0);
+                });
+              });
+            }
+            setGalleryActive(0);
+            modalImageWrap.classList.remove('hidden');
+          } else if (project.image) {
+            modalImage.className = 'w-full max-h-72 object-cover object-top';
             modalImage.src = project.image;
             modalImage.alt = project.title + ' preview';
+            if (modalGalleryTabs) {
+              modalGalleryTabs.innerHTML = '';
+              modalGalleryTabs.classList.add('hidden');
+              modalGalleryTabs.classList.remove('flex');
+            }
             modalImageWrap.classList.remove('hidden');
           } else {
             modalImage.src = '';
+            if (modalGalleryTabs) {
+              modalGalleryTabs.innerHTML = '';
+              modalGalleryTabs.classList.add('hidden');
+              modalGalleryTabs.classList.remove('flex');
+            }
             modalImageWrap.classList.add('hidden');
           }
         }

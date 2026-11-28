@@ -140,6 +140,34 @@
     "liveUrl": "https://kebriyaco.ir"
   },
   {
+    "id": "kebriya-bilingual-catalog-flyers",
+    "title": "Kebriya Laboratory Co. — Bilingual Print Catalogs & A5 Storefront Flyer",
+    "category": "Design & Print",
+    "year": "2026",
+    "deliverable": "9-Page EN & FA Catalogs + A5 QR Flyer",
+    "problem": "Kebriya needed cohesive, print-ready English and RTL Persian product catalogs alongside a high-conversion A5 handout flyer—converting complex layered PSD designs and technical spec sheets accurately across both scripts.",
+    "solution": "Designed custom geometric brand covers and studio device visuals, built an HTML/CSS + Playwright RTL/LTR pagination pipeline producing two 9-page PDFs, and delivered a print-ready A5 QR flyer tied to kebriyaco.ir.",
+    "stack": ["Print & Brand Design", "HTML/CSS Print Layout", "Playwright PDF", "RTL / Bidi Typography", "PSD Asset Pipeline"],
+    "highlights": [
+      "Designed and shipped two complete 9-page product catalogs (English LTR & Persian RTL) covering manufactured lab devices, glasswares, and technical specs.",
+      "Automated layered PSD asset extraction and headless Playwright PDF compositing to guarantee crisp bidirectional Persian/English typography and ZWNJ shaping.",
+      "Created an A5 promotional print flyer featuring scannable QR codes routed directly to kebriyaco.ir, Bale, and WhatsApp order channels."
+    ],
+    "architecture": "Layered PSD Assets -> Python/Node Extraction -> Bilingual HTML/CSS Grid (LTR/RTL) -> Headless Playwright Print PDF",
+    "image": "./assets/kebriya-design-showcase.jpg",
+    "gallery": [
+      { "src": "./assets/kebriya-design-showcase.jpg", "label": "All Deliverables" },
+      { "src": "./assets/kebriya-catalog-en-cover.jpg", "label": "EN Catalog Cover" },
+      { "src": "./assets/kebriya-catalog-en-spread.jpg", "label": "EN Spec Spread" },
+      { "src": "./assets/kebriya-catalog-fa-cover.jpg", "label": "FA RTL Cover" },
+      { "src": "./assets/kebriya-catalog-fa-spread.jpg", "label": "FA RTL Spread" },
+      { "src": "./assets/kebriya-flyer-a5.jpg", "label": "A5 Print Flyer" }
+    ],
+    "previewType": "design",
+    "githubUrl": "",
+    "liveUrl": "https://kebriyaco.ir"
+  },
+  {
     "id": "saas-ui-motion-package",
     "title": "SaaS Product Launch & UI Motion Graphics Package",
     "category": "Video & Motion",

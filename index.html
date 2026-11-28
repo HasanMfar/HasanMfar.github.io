@@ -335,6 +335,7 @@
             <span class="stack-pill">Web Scraping</span>
             <span class="stack-pill">Video Editing</span>
             <span class="stack-pill">Motion Graphics</span>
+            <span class="stack-pill">Catalog &amp; Flyer Design</span>
           </div>
         </div>
       </div>
@@ -360,6 +361,7 @@
           <button type="button" class="filter-btn" data-filter="Web Apps & Bots" role="tab" aria-selected="false">Web Apps &amp; Bots</button>
           <button type="button" class="filter-btn" data-filter="WordPress & WooCommerce" role="tab" aria-selected="false">WordPress &amp; WooCommerce</button>
           <button type="button" class="filter-btn" data-filter="Video & Motion" role="tab" aria-selected="false">Video &amp; Motion</button>
+          <button type="button" class="filter-btn" data-filter="Design & Print" role="tab" aria-selected="false">Design &amp; Print</button>
         </div>
 
         <!-- Projects Grid (Populated from projects.json) -->
@@ -719,8 +721,11 @@
           <div id="modal-video-slot" class="aspect-video w-full"></div>
         </div>
 
-        <div id="modal-image-wrap" class="hidden rounded-lg overflow-hidden border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-canvas-dark">
-          <img id="modal-image" src="" alt="" class="w-full max-h-72 object-cover object-top" />
+        <div id="modal-image-wrap" class="hidden space-y-2.5">
+          <div class="rounded-lg overflow-hidden border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-canvas-dark">
+            <img id="modal-image" src="" alt="" class="w-full max-h-72 object-cover object-top" />
+          </div>
+          <div id="modal-gallery-tabs" class="hidden flex-wrap gap-1.5"></div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
