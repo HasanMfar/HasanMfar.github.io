@@ -23,6 +23,8 @@
   const modalArchitecture = document.getElementById('modal-architecture');
   const modalStack = document.getElementById('modal-stack');
   const modalLinks = document.getElementById('modal-links');
+  const modalVideoWrap = document.getElementById('modal-video-wrap');
+  const modalVideoSlot = document.getElementById('modal-video-slot');
 
   const toastContainer = document.getElementById('toast-container');
 
@@ -168,7 +170,7 @@
     });
   });
 
-  // 5. HTML Escaping Helper
+  // 5. HTML Escaping & Video URL Helper
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -176,6 +178,11 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function isDirectVideoUrl(url) {
+    if (!url) return false;
+    return /\.(mp4|webm|mov|m4v)(\?.*)?(#.*)?$/i.test(String(url).trim());
   }
 
   // 6. Wireframe Preview Placeholder (when project.image is empty)
@@ -288,9 +295,13 @@
           : '';
 
         const videoLink = project.videoUrl
-          ? '<a href="' +
-            escapeHtml(project.videoUrl) +
-            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors">Watch Video &nearr;</a>'
+          ? isDirectVideoUrl(project.videoUrl)
+            ? '<button type="button" data-watch-video="' +
+              escapeHtml(project.id) +
+              '" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors cursor-pointer">Watch Video &#9654;</button>'
+            : '<a href="' +
+              escapeHtml(project.videoUrl) +
+              '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors">Watch Video &nearr;</a>'
           : '';
 
         return (
@@ -330,7 +341,14 @@
     projectsGrid.querySelectorAll('[data-case-study]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const id = btn.getAttribute('data-case-study');
-        if (id) openModal(id);
+        if (id) openModal(id, false);
+      });
+    });
+
+    projectsGrid.querySelectorAll('[data-watch-video]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const id = btn.getAttribute('data-watch-video');
+        if (id) openModal(id, true);
       });
     });
   }
@@ -349,7 +367,22 @@
   });
 
   // 9. Case Study Modal
-  function openModal(projectId) {
+  function clearModalVideo() {
+    if (modalVideoSlot) {
+      const vid = modalVideoSlot.querySelector('video');
+      if (vid) {
+        try {
+          vid.pause();
+        } catch (e) {}
+      }
+      modalVideoSlot.innerHTML = '';
+    }
+    if (modalVideoWrap) {
+      modalVideoWrap.classList.add('hidden');
+    }
+  }
+
+  function openModal(projectId, autoPlayVideo) {
     const project = allProjects.find(function (p) {
       return p.id === projectId;
     });
@@ -359,6 +392,26 @@
     modalTitle.textContent = project.title;
     modalProblem.textContent = project.problem;
     modalSolution.textContent = project.solution;
+
+    if (modalVideoWrap && modalVideoSlot) {
+      if (project.videoUrl && isDirectVideoUrl(project.videoUrl)) {
+        const posterAttr = project.image ? ' poster="' + escapeHtml(project.image) + '"' : '';
+        const autoplayAttr = autoPlayVideo ? ' autoplay' : '';
+        modalVideoSlot.innerHTML =
+          '<video controls playsinline preload="metadata"' +
+          posterAttr +
+          autoplayAttr +
+          ' class="w-full h-full object-contain bg-black">' +
+          '<source src="' +
+          escapeHtml(project.videoUrl) +
+          '" />' +
+          'Your browser does not support HTML5 video.' +
+          '</video>';
+        modalVideoWrap.classList.remove('hidden');
+      } else {
+        clearModalVideo();
+      }
+    }
 
     modalHighlights.innerHTML = (project.highlights || [])
       .map(function (item) {
@@ -397,7 +450,7 @@
         escapeHtml(project.liveUrl) +
         '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">Live Demo &nearr;</a>';
     }
-    if (project.videoUrl) {
+    if (project.videoUrl && !isDirectVideoUrl(project.videoUrl)) {
       linksHtml +=
         '<a href="' +
         escapeHtml(project.videoUrl) +
@@ -413,6 +466,7 @@
 
   function closeModal() {
     if (!modal) return;
+    clearModalVideo();
     modal.classList.add('hidden');
     modal.classList.remove('flex');
     document.body.style.overflow = '';
