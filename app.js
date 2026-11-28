@@ -25,6 +25,8 @@
   const modalLinks = document.getElementById('modal-links');
   const modalVideoWrap = document.getElementById('modal-video-wrap');
   const modalVideoSlot = document.getElementById('modal-video-slot');
+  const modalImageWrap = document.getElementById('modal-image-wrap');
+  const modalImage = document.getElementById('modal-image');
 
   const toastContainer = document.getElementById('toast-container');
 
@@ -185,7 +187,7 @@
     return /\.(mp4|webm|mov|m4v)(\?.*)?(#.*)?$/i.test(String(url).trim());
   }
 
-  // 6. Wireframe Preview Placeholder (when project.image is empty)
+  // 6. Wireframe / Animated Motion Preview (when project.image is empty)
   function renderPreviewGraphic(project) {
     if (project.image) {
       return (
@@ -193,7 +195,7 @@
         escapeHtml(project.image) +
         '" alt="' +
         escapeHtml(project.title) +
-        ' preview" loading="lazy" class="w-full h-full object-cover object-top" />'
+        ' preview" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]" />'
       );
     }
 
@@ -214,17 +216,27 @@
       project.previewType === 'video' || project.previewType === 'motion';
 
     const middleBlock = isVideoPreview
-      ? '<div class="space-y-2 my-auto py-2">' +
+      ? '<div class="relative space-y-2 my-auto py-2.5 px-2.5 rounded-lg border border-slate-200/80 dark:border-white/[0.06] bg-white/60 dark:bg-surface-dark/60 overflow-hidden">' +
+          '<div class="timeline-playhead pointer-events-none absolute top-0 bottom-0 w-0.5 bg-cyan-400/90 z-10"></div>' +
           '<div class="flex items-center gap-2">' +
-            '<span class="w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-[9px] text-cyan-500">&#9654;</span>' +
-            '<div class="h-2 flex-1 rounded bg-slate-300/70 dark:bg-white/[0.08] overflow-hidden">' +
-              '<div class="h-full w-2/3 bg-cyan-500/50"></div>' +
+            '<span class="w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-[9px] text-cyan-500 shrink-0">&#9654;</span>' +
+            '<div class="h-2.5 flex-1 rounded bg-slate-300/70 dark:bg-white/[0.08] relative overflow-hidden">' +
+              '<div class="absolute left-[10%] w-[55%] h-full rounded bg-cyan-500/45"></div>' +
             '</div>' +
           '</div>' +
           '<div class="grid grid-cols-4 gap-1.5">' +
-            '<div class="h-2 col-span-2 rounded bg-emerald-500/25 border border-emerald-500/30"></div>' +
-            '<div class="h-2 col-span-1 rounded bg-cyan-500/20 border border-cyan-500/30"></div>' +
+            '<div class="h-2 col-span-2 rounded bg-emerald-500/30 border border-emerald-500/40"></div>' +
+            '<div class="h-2 col-span-1 rounded bg-cyan-500/25 border border-cyan-500/35"></div>' +
             '<div class="h-2 col-span-1 rounded bg-slate-300/60 dark:bg-white/[0.06]"></div>' +
+          '</div>' +
+          '<div class="flex items-end gap-1 h-3 pt-0.5">' +
+            '<span class="wave-bar flex-1 h-2 rounded-sm bg-cyan-500/45" style="animation-delay:0ms"></span>' +
+            '<span class="wave-bar flex-1 h-3 rounded-sm bg-emerald-500/45" style="animation-delay:140ms"></span>' +
+            '<span class="wave-bar flex-1 h-1.5 rounded-sm bg-cyan-500/45" style="animation-delay:280ms"></span>' +
+            '<span class="wave-bar flex-1 h-2.5 rounded-sm bg-emerald-500/45" style="animation-delay:420ms"></span>' +
+            '<span class="wave-bar flex-1 h-3 rounded-sm bg-cyan-500/45" style="animation-delay:180ms"></span>' +
+            '<span class="wave-bar flex-1 h-2 rounded-sm bg-emerald-500/45" style="animation-delay:320ms"></span>' +
+            '<span class="wave-bar flex-1 h-2.5 rounded-sm bg-cyan-500/45" style="animation-delay:90ms"></span>' +
           '</div>' +
         '</div>'
       : '<div class="space-y-2 my-auto py-2">' +
@@ -305,11 +317,11 @@
           : '';
 
         return (
-          '<article class="card-surface rounded-xl overflow-hidden flex flex-col justify-between">' +
+          '<article class="card-surface group rounded-xl overflow-hidden flex flex-col justify-between">' +
             '<div>' +
-              '<div class="h-36 border-b border-slate-200/80 dark:border-white/[0.06] overflow-hidden">' +
+              '<button type="button" data-case-study="' + escapeHtml(project.id) + '" aria-label="Open case study for ' + escapeHtml(project.title) + '" class="block w-full h-48 border-b border-slate-200/80 dark:border-white/[0.06] overflow-hidden text-left cursor-pointer">' +
                 renderPreviewGraphic(project) +
-              '</div>' +
+              '</button>' +
               '<div class="p-6">' +
                 '<div class="flex items-center justify-between gap-2 mb-2.5">' +
                   '<span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">' + escapeHtml(project.category) + '</span>' +
@@ -408,8 +420,19 @@
           'Your browser does not support HTML5 video.' +
           '</video>';
         modalVideoWrap.classList.remove('hidden');
+        if (modalImageWrap) modalImageWrap.classList.add('hidden');
       } else {
         clearModalVideo();
+        if (modalImageWrap && modalImage) {
+          if (project.image) {
+            modalImage.src = project.image;
+            modalImage.alt = project.title + ' preview';
+            modalImageWrap.classList.remove('hidden');
+          } else {
+            modalImage.src = '';
+            modalImageWrap.classList.add('hidden');
+          }
+        }
       }
     }
 
@@ -491,7 +514,33 @@
     }
   });
 
-  // 10. Load projects.json
+  // 10. Hero Interactive Showcase Tabs
+  const showcaseTabs = document.querySelectorAll('[data-showcase-tab]');
+  const showcasePanels = {
+    automation: document.getElementById('showcase-panel-automation'),
+    web: document.getElementById('showcase-panel-web'),
+    motion: document.getElementById('showcase-panel-motion'),
+  };
+
+  showcaseTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      const target = tab.getAttribute('data-showcase-tab');
+      showcaseTabs.forEach(function (t) {
+        const isActive = t === tab;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
+      Object.keys(showcasePanels).forEach(function (key) {
+        const panel = showcasePanels[key];
+        if (!panel) return;
+        const show = key === target;
+        panel.classList.toggle('hidden', !show);
+        panel.classList.toggle('flex', show);
+      });
+    });
+  });
+
+  // 11. Load projects.json
   fetch('./projects.json')
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
