@@ -168,45 +168,66 @@
     "liveUrl": "https://kebriyaco.ir"
   },
   {
-    "id": "saas-ui-motion-package",
-    "title": "SaaS Product Launch & UI Motion Graphics Package",
+    "id": "motion-academic-scatter-plot",
+    "title": "Academic Scatter Plot Studio — 60fps SaaS Product Motion Reel",
     "category": "Video & Motion",
     "year": "2026",
-    "deliverable": "60s Launch Video & UI Motion Kit",
-    "problem": "A SaaS founder needed a crisp product launch video showing complex dashboard workflows without a sluggish screen recording.",
-    "solution": "Designed a 60-second animated UI walkthrough with custom After Effects callouts, kinetic typography, and tight sound design.",
-    "stack": ["After Effects", "Premiere Pro", "Motion Graphics", "UI Animation", "Sound Design"],
+    "deliverable": "24s 1080p60 Launch Motion Reel",
+    "problem": "Scientific software often struggles to demonstrate multi-step data parsing, ±SD error bars, and curve fitting clearly within the first few seconds on social feeds.",
+    "solution": "Directed and animated a crisp 24-second 1080p60 3D-tilted UI walkthrough with kinetic typography, glowing curve reveals, and synchronized sound design.",
+    "stack": ["Motion Graphics", "After Effects", "60fps UI Animation", "Sound Design", "FFmpeg"],
     "highlights": [
-      "Recreated key product screens in crisp vector/4K layers for smooth 60fps camera zooms and cursor motion.",
-      "Built modular lower-thirds, feature callouts, and transition presets reusable for future release notes.",
-      "Delivered master 16:9 launch cut plus 9:16 social cutdowns for X, Reddit, and LinkedIn."
+      "Mastered at 1920x1080 @ 60fps with perspective-tilted UI framing and frame-accurate metric callouts.",
+      "Highlights bilingual EN/FA workflows, instant CSV/Excel plotting, Beer-Lambert fits, and 600-DPI / SVG / LaTeX export.",
+      "Web-optimized H.264 + faststart MP4 streamed on demand via Cloudflare Pages edge CDN."
     ],
-    "architecture": "Figma/UI assets -> After Effects 60fps comp -> Premiere Pro edit & SFX -> Multi-aspect exports",
-    "image": "",
+    "architecture": "Product UI Assets -> 60fps Keyframe & 3D Camera Comp -> Audio Mix -> Faststart H.264 Edge Delivery",
+    "image": "./assets/reel-academic-scatter-plot.jpg",
     "previewType": "video",
-    "githubUrl": "",
-    "liveUrl": "",
-    "videoUrl": ""
+    "githubUrl": "https://github.com/HasanMfar/Academic-Scatter-Plot",
+    "liveUrl": "https://hasanmfar.github.io/Academic-Scatter-Plot/",
+    "videoUrl": "https://hasan-media.pages.dev/academic-scatter-plot.mp4"
   },
   {
-    "id": "shortform-motion-pipeline",
-    "title": "High-Retention Short-Form & Motion Template Pipeline",
+    "id": "motion-nerkhnegar-en",
+    "title": "Nerkhnegar B2B Quoting — English SaaS Explainer Reel (16:9)",
     "category": "Video & Motion",
-    "year": "2025",
-    "deliverable": "MOGRT Pack & Automated Render Flow",
-    "problem": "A tech creator was spending 6+ hours per clip manually animating captions, b-roll framing, and progress overlays.",
-    "solution": "Built a custom Premiere/After Effects MOGRT system paired with FFmpeg batch scripts for fast pacing, dynamic captions, and consistent branding.",
-    "stack": ["Premiere Pro", "After Effects", "MOGRT", "FFmpeg", "Color Grading"],
+    "year": "2026",
+    "deliverable": "20s 16:9 English Product Promo Reel",
+    "problem": "B2B WooCommerce store owners needed to grasp a multi-device workflow (Web Quote Desk -> mPDF Proforma -> Android Companion -> Telegram/Bale) in under 20 seconds.",
+    "solution": "Produced a tight 20-second English UI motion reel pairing clean desktop dashboard animations, live price-entry cursor choreography, and an Android device showcase.",
+    "stack": ["Motion Graphics", "SaaS Explainer", "UI Choreography", "Premiere Pro", "FFmpeg"],
     "highlights": [
-      "Custom responsive MOGRT templates for animated hooks, code/UI overlays, and kinetic captions.",
-      "FFmpeg pre-processing scripts to normalize audio loudness (-14 LUFS) and batch-export platform variants.",
-      "Cut per-video turnaround time by ~60% while keeping frame-accurate motion polish."
+      "Visualizes quote conversion trends, instant 11-column official mPDF proforma generation, and one-tap Android pricing.",
+      "Built for B2B outreach, landing page hero loops, and technical portfolio demos.",
+      "Clean 1280x720p30 master optimized to 3.6 MB with faststart moov-atom playback."
     ],
-    "architecture": "Raw footage -> FFmpeg audio/proxy prep -> Premiere Pro + MOGRT timeline -> Multi-platform export",
-    "image": "",
+    "architecture": "Web & Android UI Frames -> Motion Graphics & Cursor Pass -> SFX Mix -> 3.6 MB Faststart MP4",
+    "image": "./assets/reel-nerkhnegar-en.jpg",
+    "previewType": "video",
+    "githubUrl": "https://github.com/HasanMfar/nerkhnegar-demo",
+    "liveUrl": "https://hasanmfar.github.io/nerkhnegar-demo/",
+    "videoUrl": "https://hasan-media.pages.dev/nerkhnegar-smart-quoting-en.mp4"
+  },
+  {
+    "id": "motion-nerkhnegar-fa",
+    "title": "Nerkhnegar B2B Quoting — Persian RTL Explainer Reel (16:9)",
+    "category": "Video & Motion",
+    "year": "2026",
+    "deliverable": "20s 16:9 Persian RTL Product Promo Reel",
+    "problem": "Localizing technical SaaS promo reels into Persian requires proper RTL visual hierarchy, Farsi numeral formatting, and mirrored UI flow—not just swapped subtitles.",
+    "solution": "Produced the dedicated Persian RTL edition of the Nerkhnegar explainer with native Farsi typography, mirrored Android/dashboard staging, and localized pacing.",
+    "stack": ["Motion Graphics", "RTL Localization", "Bilingual Motion Kit", "UI Animation", "FFmpeg"],
+    "highlights": [
+      "Full RTL motion adaptation including mirrored mobile framing, Persian numeric dashboards, and native typography.",
+      "Demonstrates instant Toman pricing updates pushed directly from Android to Telegram and Bale.",
+      "Delivered as a lightweight 3.5 MB faststart MP4 streamed cleanly from Cloudflare Pages."
+    ],
+    "architecture": "Mirrored RTL Motion Comps -> Persian UI Data Layer -> Localized Mastering -> 3.5 MB Faststart MP4",
+    "image": "./assets/reel-nerkhnegar-fa.jpg",
     "previewType": "motion",
-    "githubUrl": "",
-    "liveUrl": "",
-    "videoUrl": ""
+    "githubUrl": "https://github.com/HasanMfar/nerkhnegar-demo",
+    "liveUrl": "https://hasanmfar.github.io/nerkhnegar-demo/",
+    "videoUrl": "https://hasan-media.pages.dev/nerkhnegar-smart-quoting-fa.mp4"
   }
 ]

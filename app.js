@@ -196,14 +196,22 @@
   function renderPreviewGraphic(project) {
     if (project.image) {
       const objectPos = project.previewType === 'design' ? 'object-center' : 'object-top';
+      const playBadge = project.videoUrl
+        ? '<span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 border border-cyan-400/40 text-[10px] font-mono font-medium text-cyan-300 backdrop-blur-sm shadow-md">' +
+            '<span class="text-cyan-400">&#9654;</span> Watch Reel' +
+          '</span>'
+        : '';
       return (
-        '<img src="' +
-        escapeHtml(project.image) +
-        '" alt="' +
-        escapeHtml(project.title) +
-        ' preview" loading="lazy" class="w-full h-full object-cover ' +
-        objectPos +
-        ' transition-transform duration-300 group-hover:scale-[1.03]" />'
+        '<div class="relative w-full h-full">' +
+          '<img src="' +
+          escapeHtml(project.image) +
+          '" alt="' +
+          escapeHtml(project.title) +
+          ' preview" loading="lazy" class="w-full h-full object-cover ' +
+          objectPos +
+          ' transition-transform duration-300 group-hover:scale-[1.03]" />' +
+          playBadge +
+        '</div>'
       );
     }
 
