@@ -7,7 +7,13 @@
     "deliverable": "Python CLI, Local Bridge & Browser Workbench",
     "problem": "V2Ray subscriptions bundle dozens of nodes where Google Search, Gemini web/API, and Antigravity treat each exit IP differently, making manual testing slow and unreliable.",
     "solution": "Built a concurrent Python diagnostic scanner (20+ parallel Xray tunnels) paired with a local bridge and browser workbench that tests each node and exports passing configs into importable tiers.",
-    "stack": ["Python", "Async / Concurrency", "Xray-core", "Browser Workbench", "CLI"],
+    "stack": [
+      "Python",
+      "Async / Concurrency",
+      "Xray-core",
+      "Browser Workbench",
+      "CLI"
+    ],
     "highlights": [
       "Spawns isolated Xray processes per node with parallel probing (20 nodes concurrently) and structured JSON/CSV verdicts.",
       "Automatically classifies passing configs into ready-to-import tiers (best, clean, gemini, antigravity).",
@@ -17,7 +23,19 @@
     "image": "./assets/whats-up-google.png",
     "previewType": "desktop",
     "githubUrl": "https://github.com/HasanMfar/whats-up-google",
-    "liveUrl": "https://hasanmfar.github.io/whats-up-google/"
+    "liveUrl": "https://hasanmfar.github.io/whats-up-google/",
+    "fa": {
+      "title": "What’s Up Google — اسکنر و تست خودکار دسترسی کانفیگ‌های V2Ray",
+      "deliverable": "ابزار CLI پایتون، پل محلی و داشبورد وب",
+      "problem": "ساب‌اسکریپشن‌های V2Ray ده‌ها نود دارند و سرویس‌هایی مثل جستجوی گوگل، Gemini و Antigravity با هر IP خروجی رفتار متفاوتی نشان می‌دهند که تست دستی آن‌ها را کند و غیردقیق می‌کند.",
+      "solution": "طراحی یک اسکنر هم‌زمان پایتون (اجرای ۲۰+ تانل Xray موازی) همراه با یک پل لوکال و محیط وب تعاملی برای تست واقعی نودها و خروجی‌گرفتن در دسته‌بندی‌های آماده ایمپورت.",
+      "highlights": [
+        "اجرای ایزوله Xray به ازای هر نود به صورت هم‌زمان (۲۰ نود موازی) و ثبت نتایج دقیق JSON/CSV.",
+        "دسته‌بندی خودکار کانفیگ‌های سالم در لایه‌های آماده استفاده (best, clean, gemini, antigravity).",
+        "دارای رابط وب ایستا و سبک متصل به پل پایتون محلی همراه با تست‌های خودکار CI."
+      ],
+      "architecture": "Subscription Feed -> Parallel Python/Xray Worker Pool -> Service Probes -> Tier Exporter & Web Workbench"
+    }
   },
   {
     "id": "academic-scatter-plot",
@@ -27,7 +45,13 @@
     "deliverable": "Client-Side Scientific Web Application",
     "problem": "Researchers often fight bloated, proprietary desktop tools like OriginLab or MATLAB just to generate publication-ready figures with error bars, regression fits, and insets.",
     "solution": "Built a 100% client-side web studio supporting Excel/CSV/TXT import, SD error bars, R² trendlines, hysteresis/CV analytics, zoom insets, bilingual EN/FA UI, and 600-DPI PNG/SVG/LaTeX export.",
-    "stack": ["JavaScript", "HTML5 Canvas / SVG", "Excel / CSV Parsing", "LaTeX Export", "Client-Side"],
+    "stack": [
+      "JavaScript",
+      "HTML5 Canvas / SVG",
+      "Excel / CSV Parsing",
+      "LaTeX Export",
+      "Client-Side"
+    ],
     "highlights": [
       "Zero-install, privacy-first browser studio—scientific datasets are processed entirely locally with no server uploads.",
       "Supports error bars, linear/polynomial regression with R², peak finding, hysteresis arrows, log axes, and magnifier insets.",
@@ -37,7 +61,19 @@
     "image": "./assets/academic-scatter-plot.png",
     "previewType": "webapp",
     "githubUrl": "https://github.com/HasanMfar/Academic-Scatter-Plot",
-    "liveUrl": "https://hasanmfar.github.io/Academic-Scatter-Plot/"
+    "liveUrl": "https://hasanmfar.github.io/Academic-Scatter-Plot/",
+    "fa": {
+      "title": "استودیو نمودارهای علمی ISI / Nature (Academic Scatter Plot)",
+      "deliverable": "وب‌اپلیکیشن علمی صددرصد سمت کاربر",
+      "problem": "پژوهشگران برای رسم نمودارهای استاندارد مقاله همراه با میله خطا (Error Bar)، رگرسیون و زوم داخلی مجبور به استفاده از نرم‌افزارهای سنگین و پیچیده مانند OriginLab یا MATLAB می‌شوند.",
+      "solution": "ساخت استودیوی تحت وب کاملاً کلاینت‌ساید با پشتیبانی از ایمپورت Excel/CSV/TXT، خطای استاندارد SD، خطوط روند R²، تحلیل هیسترزیس/CV، رابط دوزبانه فارسی/انگلیسی و خروجی ۶۰۰ DPI.",
+      "highlights": [
+        "بدون نیاز به نصب و کاملاً محرمانه — تمام داده‌های آزمایشگاهی در مرورگر پردازش شده و به هیچ سروری ارسال نمی‌شوند.",
+        "پشتیبانی از میله خطا، برازش خطی و چندجمله‌ای با R²، یافتن پیک‌ها، فلش‌های هیسترزیس، محورهای لگاریتمی و پنجره زوم.",
+        "خروجی PNG با کیفیت ۶۰۰ DPI، فایل SVG قابل ویرایش و جدول LaTeX همراه با راهنمای گام‌به‌گام ۸ مرحله‌ای."
+      ],
+      "architecture": "Excel/CSV/TXT Parser -> Curve-Fit & Stats Engine -> Interactive Canvas/SVG -> 600-DPI PNG / SVG / LaTeX"
+    }
   },
   {
     "id": "arvanshare",
@@ -47,7 +83,13 @@
     "deliverable": "Portable Windows Python Client & Kotlin Android App",
     "problem": "Small teams and private circles wanted a self-owned social feed for posts, comments, and media without paying for or maintaining a backend server or database.",
     "solution": "Engineered a zero-backend architecture storing structured posts and media directly on S3-compatible object storage, complete with a portable Python Windows client and native Kotlin Android app.",
-    "stack": ["Python", "Kotlin", "Jetpack Compose", "S3 Object Storage", "Serverless"],
+    "stack": [
+      "Python",
+      "Kotlin",
+      "Jetpack Compose",
+      "S3 Object Storage",
+      "Serverless"
+    ],
     "highlights": [
       "Race-condition-safe S3 object layout enabling multi-client sync of posts, comments, likes, and media with zero server hosting costs.",
       "Ships both a portable Windows desktop client (Python) and a native Android app (Kotlin & Jetpack Compose).",
@@ -57,7 +99,19 @@
     "image": "./assets/arvanshare.png",
     "previewType": "desktop",
     "githubUrl": "https://github.com/HasanMfar/arvanshare",
-    "liveUrl": "https://hasanmfar.github.io/arvanshare/"
+    "liveUrl": "https://hasanmfar.github.io/arvanshare/",
+    "fa": {
+      "title": "ArvanShare — فید اجتماعی خصوصی بدون سرور (پایتون + اندروید)",
+      "deliverable": "کلاینت پرتابل ویندوز (پایتون) و اپ بومی اندروید (کوتلین)",
+      "problem": "تیم‌های کوچک و گروه‌های خصوصی به دنبال یک شبکه اشتراک پست، نظر و رسانه با مالکیت شخصی بودند بدون آنکه هزینه سرور و دیتابیس دائمی بپردازند.",
+      "solution": "طراحی معماری بدون سرور (Zero-Backend) با ذخیره‌سازی مستقیم پست‌ها و رسانه‌ها روی فضای ابری S3 همراه با کلاینت ویندوز و اپلیکیشن اندروید Jetpack Compose.",
+      "highlights": [
+        "ساختار اشیاء S3 ایمن در برابر Race Condition برای همگام‌سازی هم‌زمان پست‌ها، نظرات و لایک‌ها بدون هزینه هاست.",
+        "ارائه هم‌زمان نسخه پرتابل ویندوز (پایتون) و اپلیکیشن بومی اندروید (Kotlin & Jetpack Compose).",
+        "انتشار خودکار از طریق GitHub Releases و صفحه معرفی اختصاصی."
+      ],
+      "architecture": "Python Windows Client / Kotlin Android App -> Direct S3 API (Race-Safe Layout) -> Private Feed Sync"
+    }
   },
   {
     "id": "telegram-shop-order-bot",
@@ -67,7 +121,13 @@
     "deliverable": "Next.js Storefront, Telegram/Bale Bot & Admin App",
     "problem": "Niche e-commerce merchants needed a unified storefront across web and Telegram/Bale with real-time order management without forcing buyers through clunky mobile checkouts.",
     "solution": "Engineered the soleilshop.ir Next.js storefront paired with the @soleilshopbot Telegram/Bale commerce bot, inline catalog browsing, webhook order notifications, and a mobile admin console.",
-    "stack": ["Node.js", "TypeScript", "Next.js", "Telegram Bot API", "Webhooks"],
+    "stack": [
+      "Node.js",
+      "TypeScript",
+      "Next.js",
+      "Telegram Bot API",
+      "Webhooks"
+    ],
     "highlights": [
       "Live production storefront at soleilshop.ir synced with @soleilshopbot for seamless web and Telegram/Bale shopping.",
       "Zero-reload inline keyboard navigation for categories, product variants, cart quantities, and checkout.",
@@ -77,7 +137,19 @@
     "image": "./assets/soleilshop.png",
     "previewType": "bot",
     "githubUrl": "",
-    "liveUrl": "https://soleilshop.ir"
+    "liveUrl": "https://soleilshop.ir",
+    "fa": {
+      "title": "فروشگاه سولِی (Soleil Cosmetics) — سایت Next.js، ربات و پنل موبایل",
+      "deliverable": "فروشگاه Next.js، ربات تلگرام/بله و اپلیکیشن مدیریت",
+      "problem": "فروشگاه‌های تخصصی برای فروش روان نیاز به یک ویترین یکپارچه بین وب‌سایت و پیام‌رسان‌های تلگرام و بله همراه با مدیریت لحظه‌ای سفارش‌ها داشتند.",
+      "solution": "پیاده‌سازی فروشگاه آنلاین soleilshop.ir با Next.js در کنار ربات فروشگاهی @soleilshopbot برای تلگرام و بله با سبد خرید شیشه‌ای، نوتیفیکیشن وب‌هوک و اپ موبایل مدیر.",
+      "highlights": [
+        "فروشگاه آنلاین فعال در soleilshop.ir متصل و همگام با ربات @soleilshopbot برای خرید سریع از وب و تلگرام/بله.",
+        "پیمایش سریع دسته‌بندی‌ها، تنوع محصول، تعداد سبد خرید و ثبت نهایی سفارش با دکمه‌های شیشه‌ای بدون رفرش.",
+        "وب‌هوک‌های Idempotent برای تایید آنی سفارش، تغییر موجودی و ارسال هشدار لحظه‌ای به موبایل ادمین."
+      ],
+      "architecture": "soleilshop.ir (Next.js) + @soleilshopbot Webhook -> Node.js/TypeScript -> Order DB -> Mobile Admin"
+    }
   },
   {
     "id": "nerkhnegar-woo-smart-quote",
@@ -87,7 +159,13 @@
     "deliverable": "Custom WooCommerce Plugin & Companion Android App",
     "problem": "B2B WooCommerce stores needed an end-to-end Request-for-Quote (RFQ) and official proforma invoice workflow without bloated, slow third-party plugins.",
     "solution": "Developed a hook-driven WooCommerce quoting and proforma invoice plugin paired with a companion Android app and an interactive live UI showcase.",
-    "stack": ["PHP", "WordPress Hooks", "WooCommerce", "Custom UI", "Android Companion"],
+    "stack": [
+      "PHP",
+      "WordPress Hooks",
+      "WooCommerce",
+      "Custom UI",
+      "Android Companion"
+    ],
     "highlights": [
       "Clean WooCommerce action/filter integration preserving theme compatibility and Core Web Vitals.",
       "Full quote-request cart, admin pricing workflow, and one-click conversion to payable WooCommerce orders and official invoices.",
@@ -97,7 +175,19 @@
     "image": "./assets/nerkhnegar-demo.png",
     "previewType": "plugin",
     "githubUrl": "https://github.com/HasanMfar/nerkhnegar-demo",
-    "liveUrl": "https://hasanmfar.github.io/nerkhnegar-demo/"
+    "liveUrl": "https://hasanmfar.github.io/nerkhnegar-demo/",
+    "fa": {
+      "title": "نرخ‌نگار — سامانه هوشمند استعلام قیمت و صدور پیش‌فاکتور ووکامرس",
+      "deliverable": "افزونه اختصاصی ووکامرس + اپلیکیشن همراه اندروید",
+      "problem": "فروشگاه‌های B2B در وردپرس برای دریافت استعلام قیمت (RFQ) و صدور پیش‌فاکتور رسمی نیازمند یک جریان سریع و سبک بدون افزونه‌های کند و ناهماهنگ بودند.",
+      "solution": "توسعه افزونه کاملاً مبتنی بر هوک‌های ووکامرس برای استعلام قیمت و تولید پیش‌فاکتور PDF رسمی، همراه با اپلیکیشن اندروید مدیر فروش و دموی تعاملی.",
+      "highlights": [
+        "ادغام استاندارد با هوک‌ها و اکشن‌های ووکامرس با حفظ کامل سرعت سایت و سازگاری قالب.",
+        "سبد استعلام قیمت، قیمت‌گذاری آنلاین توسط ادمین و تبدیل تک‌کلیکی به سفارش قابل پرداخت و پیش‌فاکتور ۱۱ ستونه.",
+        "همراه با اپلیکیشن اختصاصی اندروید برای دریافت اعلان‌ها و قیمت‌گذاری فوری استعلام‌ها در هر مکان."
+      ],
+      "architecture": "WordPress Hooks -> Nonce-Verified AJAX -> WooCommerce Invoice Engine -> Android Companion App"
+    }
   },
   {
     "id": "razak-otp-google-auth",
@@ -107,7 +197,13 @@
     "deliverable": "Commercial WordPress Auth Plugin & Live Configurator",
     "problem": "WordPress and WooCommerce sites needed modern mobile OTP login, Google OAuth, SMS 2FA, and built-in CAPTCHA with customizable branding instead of rigid default login forms.",
     "solution": "Built the Razak authentication plugin with passwordless SMS OTP, Google Sign-In, 2FA, built-in CAPTCHA, and an interactive live theme configurator.",
-    "stack": ["PHP", "WordPress", "WooCommerce", "SMS OTP / 2FA", "Google OAuth"],
+    "stack": [
+      "PHP",
+      "WordPress",
+      "WooCommerce",
+      "SMS OTP / 2FA",
+      "Google OAuth"
+    ],
     "highlights": [
       "Passwordless mobile number login & registration via rate-limited SMS OTP with transient storage and nonce protection.",
       "One-click Google OAuth login, SMS two-factor authentication, and built-in lightweight CAPTCHA.",
@@ -117,7 +213,19 @@
     "image": "./assets/razak-demo.png",
     "previewType": "plugin",
     "githubUrl": "https://github.com/HasanMfar/razak-demo",
-    "liveUrl": "https://hasanmfar.github.io/razak-demo/"
+    "liveUrl": "https://hasanmfar.github.io/razak-demo/",
+    "fa": {
+      "title": "رزاک (Razak) — افزونه ورود با پیامک (OTP) و اکانت گوگل برای وردپرس",
+      "deliverable": "افزونه تجاری احراز هویت وردپرس + پیش‌نمایش زنده",
+      "problem": "سایت‌های وردپرس و ووکامرس به ورود مدرن با شماره موبایل (OTP)، گوگل OAuth، تایید دومرحله‌ای پیامکی و کپچای سبک با ظاهر کاملاً سفارشی نیاز داشتند.",
+      "solution": "طراحی افزونه احراز هویت رزاک با ورود پیامکی محدودشده، ورود تک‌کلیکی گوگل، تایید دومرحله‌ای، کپچای داخلی و یک تنظیم‌کننده زنده ظاهر مودال.",
+      "highlights": [
+        "ثبت‌نام و ورود بدون رمز عبور با پیامک OTP همراه با محدودیت نرخ درخواست، Transient و امنیت Nonce.",
+        "ورود سریع با Google OAuth، تایید دومرحله‌ای SMS 2FA و کپچای داخلی بدون وابستگی خارجی.",
+        "دموی زنده تعاملی برای تست رنگ برند، چیدمان و استایل پیش از نصب روی فروشگاه."
+      ],
+      "architecture": "WordPress Auth Hooks -> Rate-Limited OTP / Google OAuth -> WooCommerce Session -> Custom Modal UI"
+    }
   },
   {
     "id": "kebriyaco-wordpress-store",
@@ -127,7 +235,13 @@
     "deliverable": "Custom WordPress & WooCommerce B2B Storefront",
     "problem": "A laboratory and industrial testing equipment manufacturer needed a fast, structured B2B WooCommerce storefront to showcase technical machinery and handle quote/order inquiries.",
     "solution": "Built and customized the kebriyaco.ir WordPress & WooCommerce storefront with organized product categories, technical specification pages, and direct customer inquiry channels.",
-    "stack": ["WordPress", "WooCommerce", "PHP", "Custom UI", "SEO"],
+    "stack": [
+      "WordPress",
+      "WooCommerce",
+      "PHP",
+      "Custom UI",
+      "SEO"
+    ],
     "highlights": [
       "Clean RTL storefront layout tailored for industrial and laboratory equipment catalogs (chambers, ovens, and testing units).",
       "Category-driven navigation, instant product search, and integrated customer inquiry channels.",
@@ -137,7 +251,19 @@
     "image": "./assets/kebriyaco.png",
     "previewType": "plugin",
     "githubUrl": "",
-    "liveUrl": "https://kebriyaco.ir"
+    "liveUrl": "https://kebriyaco.ir",
+    "fa": {
+      "title": "تجهیزات آزمایشگاهی کبریا — فروشگاه B2B وردپرس و ووکامرس",
+      "deliverable": "طراحی و پیاده‌سازی فروشگاه تخصصی وردپرس و ووکامرس",
+      "problem": "یک تولیدکننده تجهیزات آزمایشگاهی و صنعتی به فروشگاهی سریع و ساختاریافته برای نمایش دستگاه‌های تخصصی، مشخصات فنی و ثبت سفارش و استعلام نیاز داشت.",
+      "solution": "طراحی و پیاده‌سازی وب‌سایت فروشگاهی kebriyaco.ir با دسته‌بندی فنی محصولات، صفحات مشخصات مهندسی، بهینه‌سازی RTL و کانال‌های ارتباط مستقیم با مشتری.",
+      "highlights": [
+        "چیدمان تمیز و استاندارد راست‌چین مناسب کاتالوگ تجهیزات آزمایشگاهی و صنعتی (آون، چمبر، راکتور و استیرر).",
+        "جستجوی سریع، ناوبری مبتنی بر دسته محصول و اتصال مستقیم به کانال‌های استعلام فروش.",
+        "بهینه‌سازی سرعت وردپرس، استایل اختصاصی و نمایش واکنش‌گرا در موبایل."
+      ],
+      "architecture": "WordPress Core -> WooCommerce Catalog & Inquiry Flow -> Custom RTL Theme Layer -> Live Production Store"
+    }
   },
   {
     "id": "kebriya-bilingual-catalog-flyers",
@@ -147,7 +273,13 @@
     "deliverable": "9-Page EN & FA Catalogs + A5 QR Flyer",
     "problem": "Kebriya needed cohesive, print-ready English and RTL Persian product catalogs alongside a high-conversion A5 handout flyer—converting complex layered PSD designs and technical spec sheets accurately across both scripts.",
     "solution": "Designed custom geometric brand covers and studio device visuals, built an HTML/CSS + Playwright RTL/LTR pagination pipeline producing two 9-page PDFs, and delivered a print-ready A5 QR flyer tied to kebriyaco.ir.",
-    "stack": ["Print & Brand Design", "HTML/CSS Print Layout", "Playwright PDF", "RTL / Bidi Typography", "PSD Asset Pipeline"],
+    "stack": [
+      "Print & Brand Design",
+      "HTML/CSS Print Layout",
+      "Playwright PDF",
+      "RTL / Bidi Typography",
+      "PSD Asset Pipeline"
+    ],
     "highlights": [
       "Designed and shipped two complete 9-page product catalogs (English LTR & Persian RTL) covering manufactured lab devices, glasswares, and technical specs.",
       "Automated layered PSD asset extraction and headless Playwright PDF compositing to guarantee crisp bidirectional Persian/English typography and ZWNJ shaping.",
@@ -156,16 +288,52 @@
     "architecture": "Layered PSD Assets -> Python/Node Extraction -> Bilingual HTML/CSS Grid (LTR/RTL) -> Headless Playwright Print PDF",
     "image": "./assets/kebriya-design-showcase.jpg",
     "gallery": [
-      { "src": "./assets/kebriya-design-showcase.jpg", "label": "All Deliverables" },
-      { "src": "./assets/kebriya-catalog-en-cover.jpg", "label": "EN Catalog Cover" },
-      { "src": "./assets/kebriya-catalog-en-spread.jpg", "label": "EN Spec Spread" },
-      { "src": "./assets/kebriya-catalog-fa-cover.jpg", "label": "FA RTL Cover" },
-      { "src": "./assets/kebriya-catalog-fa-spread.jpg", "label": "FA RTL Spread" },
-      { "src": "./assets/kebriya-flyer-a5.jpg", "label": "A5 Print Flyer" }
+      {
+        "src": "./assets/kebriya-design-showcase.jpg",
+        "label": "All Deliverables",
+        "label_fa": "نمای کلی آثار"
+      },
+      {
+        "src": "./assets/kebriya-catalog-en-cover.jpg",
+        "label": "EN Catalog Cover",
+        "label_fa": "جلد کاتالوگ انگلیسی"
+      },
+      {
+        "src": "./assets/kebriya-catalog-en-spread.jpg",
+        "label": "EN Spec Spread",
+        "label_fa": "صفحه مشخصات EN"
+      },
+      {
+        "src": "./assets/kebriya-catalog-fa-cover.jpg",
+        "label": "FA RTL Cover",
+        "label_fa": "جلد کاتالوگ فارسی"
+      },
+      {
+        "src": "./assets/kebriya-catalog-fa-spread.jpg",
+        "label": "FA RTL Spread",
+        "label_fa": "صفحه مشخصات FA"
+      },
+      {
+        "src": "./assets/kebriya-flyer-a5.jpg",
+        "label": "A5 Print Flyer",
+        "label_fa": "تراکت چاپ A5"
+      }
     ],
     "previewType": "design",
     "githubUrl": "",
-    "liveUrl": "https://kebriyaco.ir"
+    "liveUrl": "https://kebriyaco.ir",
+    "fa": {
+      "title": "شرکت کبریا — کاتالوگ‌های دوزبانه (فارسی/انگلیسی) و تراکت چاپ A5",
+      "deliverable": "دو کاتالوگ ۹ صفحه‌ای EN و FA + تراکت چاپ A5",
+      "problem": "شرکت کبریا نیاز به دو نسخه هماهنگ و آماده چاپ کاتالوگ محصول (انگلیسی LTR و فارسی RTL) به همراه تراکت تبلیغاتی A5 داشت — با انتقال دقیق لایه‌های PSD و جداول مشخصات فنی در هر دو زبان.",
+      "solution": "طراحی جلد هندسی اختصاصی و رندر استودیویی محصولات، ساخت پایپ‌لاین خودکار تبدیل HTML/CSS و Playwright برای خروجی PDF دو کاتالوگ ۹ صفحه‌ای و طراحی تراکت A5 متصل به QR کد سایت kebriyaco.ir.",
+      "highlights": [
+        "طراحی و تحویل دو کاتالوگ کامل ۹ صفحه‌ای (انگلیسی و فارسی راست‌چین) شامل دستگاه‌های تولیدی، شیشه‌آلات و جداول مشخصات فنی.",
+        "استخراج خودکار لایه‌های PSD و رندر هدلس با Playwright جهت تضمین تایپوگرافی دقیق فارسی، نیم‌فاصله (ZWNJ) و چیدمان دوجهته.",
+        "طراحی تراکت چاپی A5 با کنتراست بالا و QR کدهای اسکن‌پذیر متصل به سایت، پیام‌رسان بله و واتساپ."
+      ],
+      "architecture": "Layered PSD Assets -> Python/Node Extraction -> Bilingual HTML/CSS Grid (LTR/RTL) -> Headless Playwright Print PDF"
+    }
   },
   {
     "id": "motion-academic-scatter-plot",
@@ -175,7 +343,13 @@
     "deliverable": "24s 1080p60 Launch Motion Reel",
     "problem": "Scientific software often struggles to demonstrate multi-step data parsing, ±SD error bars, and curve fitting clearly within the first few seconds on social feeds.",
     "solution": "Directed and animated a crisp 24-second 1080p60 3D-tilted UI walkthrough with kinetic typography, glowing curve reveals, and synchronized sound design.",
-    "stack": ["Motion Graphics", "After Effects", "60fps UI Animation", "Sound Design", "FFmpeg"],
+    "stack": [
+      "Motion Graphics",
+      "After Effects",
+      "60fps UI Animation",
+      "Sound Design",
+      "FFmpeg"
+    ],
     "highlights": [
       "Mastered at 1920x1080 @ 60fps with perspective-tilted UI framing and frame-accurate metric callouts.",
       "Highlights bilingual EN/FA workflows, instant CSV/Excel plotting, Beer-Lambert fits, and 600-DPI / SVG / LaTeX export.",
@@ -186,7 +360,19 @@
     "previewType": "video",
     "githubUrl": "https://github.com/HasanMfar/Academic-Scatter-Plot",
     "liveUrl": "https://hasanmfar.github.io/Academic-Scatter-Plot/",
-    "videoUrl": "https://hasan-media.pages.dev/academic-scatter-plot.mp4"
+    "videoUrl": "https://hasan-media.pages.dev/academic-scatter-plot.mp4",
+    "fa": {
+      "title": "استودیو نمودار علمی — موشن‌گرافیک معرفی محصول (۶۰ فریم 1080p)",
+      "deliverable": "تیزر موشن ۲۴ ثانیه‌ای 1080p60",
+      "problem": "نرم‌افزارهای علمی معمولاً نمی‌توانند کارهایی مثل ایمپورت اکسل، محاسبه Error Bar و برازش منحنی را در چند ثانیه اول شبکه‌های اجتماعی جذاب و شفاف نمایش دهند.",
+      "solution": "کارگردانی و انیمیشن تیزر ۲۴ ثانیه‌ای 1080p60 با نمای سه‌بعدی رابط کاربری، تایپوگرافی متحرک، افکت درخشش نمودار و طراحی صدای هماهنگ.",
+      "highlights": [
+        "تولیدشده با رزولوشن 1920x1080 و نرخ ۶۰ فریم بر ثانیه با پرسپکتیو سه‌بعدی و کال‌اوت‌های دقیق متریک‌ها.",
+        "نمایش سریع کار با زبان فارسی و انگلیسی، رسم فوری نمودار از CSV، منحنی Beer-Lambert و خروجی 600-DPI و LaTeX.",
+        "بهینه‌سازی‌شده با H.264 و قابلیت faststart برای پخش آنی روی شبکه توزیع محتوای Cloudflare Pages."
+      ],
+      "architecture": "Product UI Assets -> 60fps Keyframe & 3D Camera -> Audio Mix -> Faststart H.264 Edge CDN"
+    }
   },
   {
     "id": "motion-nerkhnegar-en",
@@ -196,7 +382,13 @@
     "deliverable": "20s 16:9 English Product Promo Reel",
     "problem": "B2B WooCommerce store owners needed to grasp a multi-device workflow (Web Quote Desk -> mPDF Proforma -> Android Companion -> Telegram/Bale) in under 20 seconds.",
     "solution": "Produced a tight 20-second English UI motion reel pairing clean desktop dashboard animations, live price-entry cursor choreography, and an Android device showcase.",
-    "stack": ["Motion Graphics", "SaaS Explainer", "UI Choreography", "Premiere Pro", "FFmpeg"],
+    "stack": [
+      "Motion Graphics",
+      "SaaS Explainer",
+      "UI Choreography",
+      "Premiere Pro",
+      "FFmpeg"
+    ],
     "highlights": [
       "Visualizes quote conversion trends, instant 11-column official mPDF proforma generation, and one-tap Android pricing.",
       "Built for B2B outreach, landing page hero loops, and technical portfolio demos.",
@@ -207,7 +399,19 @@
     "previewType": "video",
     "githubUrl": "https://github.com/HasanMfar/nerkhnegar-demo",
     "liveUrl": "https://hasanmfar.github.io/nerkhnegar-demo/",
-    "videoUrl": "https://hasan-media.pages.dev/nerkhnegar-smart-quoting-en.mp4"
+    "videoUrl": "https://hasan-media.pages.dev/nerkhnegar-smart-quoting-en.mp4",
+    "fa": {
+      "title": "نرخ‌نگار (نسخه انگلیسی) — ویدیوی معرفی سیستم استعلام و پیش‌فاکتور",
+      "deliverable": "ویدیوی موشن ۲۰ ثانیه‌ای 16:9 انگلیسی",
+      "problem": "مدیران فروشگاه‌های B2B نیاز داشتند کل فرآیند چنددستگاهی نرخ‌نگار (پنل وب -> صدور PDF رسمی -> اپ اندروید -> ارسال در تلگرام و بله) را در کمتر از ۲۰ ثانیه درک کنند.",
+      "solution": "تولید ویدیوی موشن ۲۰ ثانیه‌ای انگلیسی با انیمیشن داشبورد قیمت‌گذاری، حرکت دقیق نشانگر ماوس و نمایش هماهنگ اپلیکیشن اندروید.",
+      "highlights": [
+        "نمایش گرافیکی نرخ تبدیل استعلام‌ها، صدور پیش‌فاکتور رسمی ۱۱ ستونه mPDF و قیمت‌گذاری آنی در موبایل.",
+        "مناسب معرفی بین‌المللی، صفحات فرود محصول و دموی سریع برای کارفرمایان.",
+        "خروجی سبک ۳.۶ مگابایتی 720p30 با تنظیمات faststart برای استریم سریع."
+      ],
+      "architecture": "Web & Android UI Frames -> Motion & Cursor Choreography -> SFX Mix -> 3.6 MB Faststart MP4"
+    }
   },
   {
     "id": "motion-nerkhnegar-fa",
@@ -217,7 +421,13 @@
     "deliverable": "20s 16:9 Persian RTL Product Promo Reel",
     "problem": "Localizing technical SaaS promo reels into Persian requires proper RTL visual hierarchy, Farsi numeral formatting, and mirrored UI flow—not just swapped subtitles.",
     "solution": "Produced the dedicated Persian RTL edition of the Nerkhnegar explainer with native Farsi typography, mirrored Android/dashboard staging, and localized pacing.",
-    "stack": ["Motion Graphics", "RTL Localization", "Bilingual Motion Kit", "UI Animation", "FFmpeg"],
+    "stack": [
+      "Motion Graphics",
+      "RTL Localization",
+      "Bilingual Motion Kit",
+      "UI Animation",
+      "FFmpeg"
+    ],
     "highlights": [
       "Full RTL motion adaptation including mirrored mobile framing, Persian numeric dashboards, and native typography.",
       "Demonstrates instant Toman pricing updates pushed directly from Android to Telegram and Bale.",
@@ -228,6 +438,18 @@
     "previewType": "motion",
     "githubUrl": "https://github.com/HasanMfar/nerkhnegar-demo",
     "liveUrl": "https://hasanmfar.github.io/nerkhnegar-demo/",
-    "videoUrl": "https://hasan-media.pages.dev/nerkhnegar-smart-quoting-fa.mp4"
+    "videoUrl": "https://hasan-media.pages.dev/nerkhnegar-smart-quoting-fa.mp4",
+    "fa": {
+      "title": "نرخ‌نگار (نسخه فارسی RTL) — ویدیوی معرفی سامانه هوشمند قیمت‌گذاری",
+      "deliverable": "ویدیوی موشن ۲۰ ثانیه‌ای 16:9 فارسی",
+      "problem": "بومی‌سازی موشن‌گرافیک‌های فنی به زبان فارسی نیازمند معماری صحیح چیدمان راست‌به‌چپ، اعداد فارسی و قاب‌آرایی بومی موبایل است، نه صرفاً ترجمه زیرنویس.",
+      "solution": "تولید نسخه اختصاصی فارسی (RTL) تیزر نرخ‌نگار با تایپوگرافی استاندارد فارسی، قاب‌آرایی راست‌چین پنل وب و اپ اندروید و ریتم هماهنگ.",
+      "highlights": [
+        "انطباق کامل موشن در چیدمان راست‌چپ، اعداد فارسی داشبورد و چیدمان بومی صفحه موبایل.",
+        "نمایش تغییر لحظه‌ای قیمت به تومان در اپ اندروید و ارسال خودکار به خریدار در تلگرام و بله.",
+        "فشرده‌سازی استاندارد به ۳.۵ مگابایت با استریم فوری از Cloudflare Pages."
+      ],
+      "architecture": "Mirrored RTL Motion Comps -> Persian UI Data Layer -> Localized Mastering -> 3.5 MB Faststart MP4"
+    }
   }
 ]

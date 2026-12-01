@@ -2,6 +2,7 @@
   'use strict';
 
   const html = document.documentElement;
+  const langToggleBtn = document.getElementById('lang-toggle');
   const themeToggleBtn = document.getElementById('theme-toggle');
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
@@ -33,6 +34,74 @@
 
   let allProjects = [];
   let activeFilter = getInitialCategoryFromUrl();
+  let activeModalProjectId = null;
+  let currentLang = html.getAttribute('lang') === 'fa' ? 'fa' : 'en';
+
+  function dict() {
+    const map = window.PORTFOLIO_I18N || {};
+    return map[currentLang] || map.en || {};
+  }
+
+  function t(key) {
+    const d = dict();
+    return d[key] !== undefined ? d[key] : ((window.PORTFOLIO_I18N && window.PORTFOLIO_I18N.en && window.PORTFOLIO_I18N.en[key]) || key);
+  }
+
+  function pField(project, key) {
+    if (currentLang === 'fa' && project && project.fa && project.fa[key] !== undefined) {
+      return project.fa[key];
+    }
+    return project ? project[key] : '';
+  }
+
+  function formatYear(val) {
+    const str = String(val || '');
+    if (currentLang !== 'fa') return str;
+    return str.replace(/\d/g, function (d) {
+      return '۰۱۲۳۴۵۶۷۸۹'[Number(d)];
+    });
+  }
+
+  function categoryLabel(cat) {
+    const cats = t('categories');
+    return (cats && cats[cat]) || cat;
+  }
+
+  function applyLanguage(lang, persist) {
+    currentLang = lang === 'fa' ? 'fa' : 'en';
+    html.setAttribute('lang', currentLang);
+    html.setAttribute('dir', currentLang === 'fa' ? 'rtl' : 'ltr');
+    document.title = t('pageTitle');
+
+    if (persist) {
+      try {
+        localStorage.setItem('lang', currentLang);
+      } catch (e) {}
+    }
+
+    if (langToggleBtn) {
+      langToggleBtn.textContent = t('langToggleLabel');
+      langToggleBtn.setAttribute('aria-label', t('langToggleAria'));
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n');
+      if (key) {
+        el.textContent = t(key);
+      }
+    });
+
+    if (yearNowEl) {
+      yearNowEl.textContent = formatYear(new Date().getFullYear());
+    }
+
+    if (allProjects.length > 0) {
+      renderProjects(activeFilter);
+      if (activeModalProjectId && modal && !modal.classList.contains('hidden')) {
+        openModal(activeModalProjectId, false);
+      }
+    }
+  }
 
   function getInitialCategoryFromUrl() {
     try {
@@ -70,9 +139,12 @@
   }
 
   syncFilterButtons(activeFilter);
+  applyLanguage(currentLang, false);
 
-  if (yearNowEl) {
-    yearNowEl.textContent = String(new Date().getFullYear());
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', function () {
+      applyLanguage(currentLang === 'fa' ? 'en' : 'fa', true);
+    });
   }
 
   // 1. Theme Toggle
@@ -136,10 +208,11 @@
 
   // 4. One-Click Copy Buttons
   function copyText(text, label) {
+    const okMsg = t('copiedPrefix') + (label || text) + t('copiedSuffix');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
         function () {
-          showToast('Copied ' + (label || text) + '!');
+          showToast(okMsg);
         },
         function () {
           fallbackCopy(text, label);
@@ -160,9 +233,9 @@
     textarea.select();
     try {
       document.execCommand('copy');
-      showToast('Copied ' + (label || text) + '!');
+      showToast(t('copiedPrefix') + (label || text) + t('copiedSuffix'));
     } catch (e) {
-      showToast('Copy failed — please copy manually');
+      showToast(t('copyFail'));
     }
     document.body.removeChild(textarea);
   }
@@ -194,11 +267,12 @@
 
   // 6. Wireframe / Animated Motion Preview (when project.image is empty)
   function renderPreviewGraphic(project) {
+    const title = pField(project, 'title');
     if (project.image) {
       const objectPos = project.previewType === 'design' ? 'object-center' : 'object-top';
       const playBadge = project.videoUrl
         ? '<span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 border border-cyan-400/40 text-[10px] font-mono font-medium text-cyan-300 backdrop-blur-sm shadow-md">' +
-            '<span class="text-cyan-400">&#9654;</span> Watch Reel' +
+            '<span class="text-cyan-400">&#9654;</span> ' + escapeHtml(t('cardWatchReel')) +
           '</span>'
         : '';
       return (
@@ -206,7 +280,7 @@
           '<img src="' +
           escapeHtml(project.image) +
           '" alt="' +
-          escapeHtml(project.title) +
+          escapeHtml(title) +
           ' preview" loading="lazy" class="w-full h-full object-cover ' +
           objectPos +
           ' transition-transform duration-300 group-hover:scale-[1.03]" />' +
@@ -292,63 +366,81 @@
           });
 
     if (projectCountEl) {
+      const countFn = dict().countText;
       projectCountEl.textContent =
-        'Showing ' + filtered.length + ' of ' + allProjects.length + ' projects';
+        typeof countFn === 'function'
+          ? countFn(filtered.length, allProjects.length)
+          : 'Showing ' + filtered.length + ' of ' + allProjects.length + ' projects';
     }
 
     if (filtered.length === 0) {
       projectsGrid.innerHTML =
-        '<div class="col-span-full py-12 text-center text-sm font-mono text-slate-500">No projects in this category yet.</div>';
+        '<div class="col-span-full py-12 text-center text-sm font-mono text-slate-500">' +
+        escapeHtml(t('emptyCategory')) +
+        '</div>';
       return;
     }
 
     projectsGrid.innerHTML = filtered
       .map(function (project) {
+        const title = pField(project, 'title');
+        const problem = pField(project, 'problem');
+        const solution = pField(project, 'solution');
+        const catLabel = categoryLabel(project.category);
+
         const stackHtml = (project.stack || [])
           .map(function (tech) {
-            return '<span class="tag-badge">' + escapeHtml(tech) + '</span>';
+            return '<span class="tag-badge" dir="ltr">' + escapeHtml(tech) + '</span>';
           })
           .join('');
 
         const githubLink = project.githubUrl
           ? '<a href="' +
             escapeHtml(project.githubUrl) +
-            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">GitHub / Code &nearr;</a>'
+            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">' +
+            escapeHtml(t('cardGithub')) +
+            '</a>'
           : '';
 
         const liveLink = project.liveUrl
           ? '<a href="' +
             escapeHtml(project.liveUrl) +
-            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Live Demo &nearr;</a>'
+            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">' +
+            escapeHtml(t('cardLive')) +
+            '</a>'
           : '';
 
         const videoLink = project.videoUrl
           ? isDirectVideoUrl(project.videoUrl)
             ? '<button type="button" data-watch-video="' +
               escapeHtml(project.id) +
-              '" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors cursor-pointer">Watch Video &#9654;</button>'
+              '" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors cursor-pointer">' +
+              escapeHtml(t('cardWatchVideo')) +
+              '</button>'
             : '<a href="' +
               escapeHtml(project.videoUrl) +
-              '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors">Watch Video &nearr;</a>'
+              '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors">' +
+              escapeHtml(t('cardWatchVideo')) +
+              '</a>'
           : '';
 
         return (
           '<article class="card-surface group rounded-xl overflow-hidden flex flex-col justify-between">' +
             '<div>' +
-              '<button type="button" data-case-study="' + escapeHtml(project.id) + '" aria-label="Open case study for ' + escapeHtml(project.title) + '" class="block w-full h-48 border-b border-slate-200/80 dark:border-white/[0.06] overflow-hidden text-left cursor-pointer">' +
+              '<button type="button" data-case-study="' + escapeHtml(project.id) + '" aria-label="' + escapeHtml(title) + '" class="block w-full h-48 border-b border-slate-200/80 dark:border-white/[0.06] overflow-hidden text-start cursor-pointer">' +
                 renderPreviewGraphic(project) +
               '</button>' +
               '<div class="p-6">' +
                 '<div class="flex items-center justify-between gap-2 mb-2.5">' +
-                  '<span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">' + escapeHtml(project.category) + '</span>' +
-                  '<span class="text-[11px] font-mono text-slate-400 dark:text-slate-500">' + escapeHtml(project.year || '') + '</span>' +
+                  '<span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">' + escapeHtml(catLabel) + '</span>' +
+                  '<span class="text-[11px] font-mono text-slate-400 dark:text-slate-500">' + escapeHtml(formatYear(project.year || '')) + '</span>' +
                 '</div>' +
                 '<h3 class="text-lg font-semibold text-slate-900 dark:text-white leading-snug">' +
-                  escapeHtml(project.title) +
+                  escapeHtml(title) +
                 '</h3>' +
                 '<div class="mt-4 space-y-2.5 text-sm leading-relaxed">' +
-                  '<p class="text-slate-600 dark:text-slate-400"><span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-500 mr-1.5">Problem:</span>' + escapeHtml(project.problem) + '</p>' +
-                  '<p class="text-slate-700 dark:text-slate-300"><span class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mr-1.5">Solution:</span>' + escapeHtml(project.solution) + '</p>' +
+                  '<p class="text-slate-600 dark:text-slate-400"><span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-500 me-1.5">' + escapeHtml(t('cardProblem')) + '</span>' + escapeHtml(problem) + '</p>' +
+                  '<p class="text-slate-700 dark:text-slate-300"><span class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 me-1.5">' + escapeHtml(t('cardSolution')) + '</span>' + escapeHtml(solution) + '</p>' +
                 '</div>' +
                 '<div class="mt-4 flex flex-wrap gap-1.5">' + stackHtml + '</div>' +
               '</div>' +
@@ -359,7 +451,7 @@
                 liveLink +
                 videoLink +
               '</div>' +
-              '<button type="button" data-case-study="' + escapeHtml(project.id) + '" class="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">Case Study &rarr;</button>' +
+              '<button type="button" data-case-study="' + escapeHtml(project.id) + '" class="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">' + escapeHtml(t('cardCaseStudy')) + '</button>' +
             '</div>' +
           '</article>'
         );
@@ -415,11 +507,19 @@
       return p.id === projectId;
     });
     if (!project || !modal) return;
+    activeModalProjectId = projectId;
 
-    modalCategory.textContent = project.category + (project.year ? ' • ' + project.year : '');
-    modalTitle.textContent = project.title;
-    modalProblem.textContent = project.problem;
-    modalSolution.textContent = project.solution;
+    const title = pField(project, 'title');
+    const problem = pField(project, 'problem');
+    const solution = pField(project, 'solution');
+    const highlights = pField(project, 'highlights') || [];
+    const architecture = pField(project, 'architecture');
+
+    modalCategory.textContent =
+      categoryLabel(project.category) + (project.year ? ' • ' + formatYear(project.year) : '');
+    modalTitle.textContent = title;
+    modalProblem.textContent = problem;
+    modalSolution.textContent = solution;
 
     if (modalVideoWrap && modalVideoSlot) {
       if (project.videoUrl && isDirectVideoUrl(project.videoUrl)) {
@@ -443,11 +543,16 @@
           const gallery = Array.isArray(project.gallery) ? project.gallery : [];
           if (gallery.length > 0) {
             modalImage.className = 'w-full max-h-[420px] object-contain bg-slate-950/90';
+            const getItemLabel = function (item, idx) {
+              if (!item) return '';
+              if (currentLang === 'fa' && item.label_fa) return item.label_fa;
+              return item.label || 'View ' + (idx + 1);
+            };
             const setGalleryActive = function (idx) {
               const item = gallery[idx];
               if (!item) return;
               modalImage.src = item.src;
-              modalImage.alt = project.title + ' — ' + (item.label || 'preview');
+              modalImage.alt = title + ' — ' + getItemLabel(item, idx);
               if (modalGalleryTabs) {
                 modalGalleryTabs.querySelectorAll('button').forEach(function (btn, bIdx) {
                   const active = bIdx === idx;
@@ -462,7 +567,7 @@
             if (modalGalleryTabs) {
               modalGalleryTabs.innerHTML = gallery
                 .map(function (item, idx) {
-                  return '<button type="button" data-gallery-idx="' + idx + '">' + escapeHtml(item.label || 'View ' + (idx + 1)) + '</button>';
+                  return '<button type="button" data-gallery-idx="' + idx + '">' + escapeHtml(getItemLabel(item, idx)) + '</button>';
                 })
                 .join('');
               modalGalleryTabs.classList.remove('hidden');
@@ -478,7 +583,7 @@
           } else if (project.image) {
             modalImage.className = 'w-full max-h-72 object-cover object-top';
             modalImage.src = project.image;
-            modalImage.alt = project.title + ' preview';
+            modalImage.alt = title + ' preview';
             if (modalGalleryTabs) {
               modalGalleryTabs.innerHTML = '';
               modalGalleryTabs.classList.add('hidden');
@@ -498,7 +603,7 @@
       }
     }
 
-    modalHighlights.innerHTML = (project.highlights || [])
+    modalHighlights.innerHTML = highlights
       .map(function (item) {
         return (
           '<li class="flex items-start gap-2.5">' +
@@ -509,16 +614,16 @@
       })
       .join('');
 
-    if (project.architecture) {
+    if (architecture) {
       modalArchitectureWrap.classList.remove('hidden');
-      modalArchitecture.textContent = project.architecture;
+      modalArchitecture.textContent = architecture;
     } else {
       modalArchitectureWrap.classList.add('hidden');
     }
 
     modalStack.innerHTML = (project.stack || [])
       .map(function (tech) {
-        return '<span class="stack-pill">' + escapeHtml(tech) + '</span>';
+        return '<span class="stack-pill" dir="ltr">' + escapeHtml(tech) + '</span>';
       })
       .join('');
 
@@ -527,19 +632,25 @@
       linksHtml +=
         '<a href="' +
         escapeHtml(project.githubUrl) +
-        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-white/[0.12] text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/25 transition-colors">GitHub / Code &nearr;</a>';
+        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-white/[0.12] text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/25 transition-colors">' +
+        escapeHtml(t('cardGithub')) +
+        '</a>';
     }
     if (project.liveUrl) {
       linksHtml +=
         '<a href="' +
         escapeHtml(project.liveUrl) +
-        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">Live Demo &nearr;</a>';
+        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">' +
+        escapeHtml(t('cardLive')) +
+        '</a>';
     }
     if (project.videoUrl && !isDirectVideoUrl(project.videoUrl)) {
       linksHtml +=
         '<a href="' +
         escapeHtml(project.videoUrl) +
-        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-colors">Watch Video &nearr;</a>';
+        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-colors">' +
+        escapeHtml(t('cardWatchVideo')) +
+        '</a>';
     }
     modalLinks.innerHTML = linksHtml;
 
@@ -551,6 +662,7 @@
 
   function closeModal() {
     if (!modal) return;
+    activeModalProjectId = null;
     clearModalVideo();
     modal.classList.add('hidden');
     modal.classList.remove('flex');
@@ -617,7 +729,7 @@
       if (projectsGrid) {
         projectsGrid.innerHTML =
           '<div class="col-span-full p-6 rounded-xl border border-amber-500/30 bg-amber-500/5 text-sm text-slate-600 dark:text-slate-300 font-mono">' +
-          'Could not load <code class="text-emerald-500">projects.json</code>. If previewing locally, run a static server (e.g. <code>python -m http.server 8000</code>) instead of opening via <code>file://</code>.' +
+          escapeHtml(t('loadError')) +
           '</div>';
       }
     });

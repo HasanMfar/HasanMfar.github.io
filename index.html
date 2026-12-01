@@ -27,12 +27,12 @@
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0F17' stroke='%2310B981' stroke-width='1.5'/%3E%3Cpath d='M9 10v12M23 10v12M9 16h14' stroke='%2310B981' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
 
-  <!-- Fonts: Inter + JetBrains Mono -->
+  <!-- Fonts: Inter + JetBrains Mono + Vazirmatn (Persian) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Anti-FOUC Theme Init (Defaults to Dark Mode) -->
+  <!-- Anti-FOUC Theme & Language Init -->
   <script>
     (function () {
       try {
@@ -42,6 +42,12 @@
         } else {
           document.documentElement.classList.add('dark');
         }
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = (params.get('lang') || '').toLowerCase();
+        var lang = urlLang === 'fa' || urlLang === 'en' ? urlLang : localStorage.getItem('lang') || 'en';
+        if (lang !== 'fa') lang = 'en';
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
       } catch (e) {
         document.documentElement.classList.add('dark');
       }
@@ -56,8 +62,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            sans: ['Inter', 'Vazirmatn', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Vazirmatn', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             canvas: {
@@ -87,13 +93,22 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-400" aria-label="Primary">
-        <a href="#projects" class="hover:text-slate-900 dark:hover:text-white transition-colors">Projects</a>
-        <a href="#services" class="hover:text-slate-900 dark:hover:text-white transition-colors">Services</a>
-        <a href="#process" class="hover:text-slate-900 dark:hover:text-white transition-colors">How I Work</a>
-        <a href="#contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+        <a href="#projects" data-i18n="navProjects" class="hover:text-slate-900 dark:hover:text-white transition-colors">Projects</a>
+        <a href="#services" data-i18n="navServices" class="hover:text-slate-900 dark:hover:text-white transition-colors">Services</a>
+        <a href="#process" data-i18n="navProcess" class="hover:text-slate-900 dark:hover:text-white transition-colors">How I Work</a>
+        <a href="#contact" data-i18n="navContact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
+        <button
+          id="lang-toggle"
+          type="button"
+          aria-label="Switch language to Persian"
+          class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-surface-dark text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500/40 transition-colors cursor-pointer"
+        >
+          فارسی
+        </button>
+
         <button
           id="theme-toggle"
           type="button"
@@ -115,8 +130,8 @@
           href="#process"
           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors"
         >
-          <span>Hire via Escrow</span>
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <span data-i18n="navEscrowCta">Hire via Escrow</span>
+          <svg class="w-3.5 h-3.5 rtl-flip" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
           </svg>
         </a>
@@ -137,11 +152,11 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-white/[0.08] bg-canvas-light dark:bg-canvas-dark px-4 py-3 space-y-1">
-      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.04]">Projects</a>
-      <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.04]">Services</a>
-      <a href="#process" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.04]">How I Work</a>
-      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.04]">Contact</a>
-      <a href="#process" class="mobile-nav-link block mt-2 px-3 py-2 rounded-lg text-sm font-semibold text-center bg-emerald-500 text-slate-950">Hire via Escrow</a>
+      <a href="#projects" data-i18n="navProjects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.04]">Projects</a>
+      <a href="#services" data-i18n="navServices" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.04]">Services</a>
+      <a href="#process" data-i18n="navProcess" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.04]">How I Work</a>
+      <a href="#contact" data-i18n="navContact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.04]">Contact</a>
+      <a href="#process" data-i18n="navEscrowCta" class="mobile-nav-link block mt-2 px-3 py-2 rounded-lg text-sm font-semibold text-center bg-emerald-500 text-slate-950">Hire via Escrow</a>
     </div>
   </header>
 
@@ -158,14 +173,14 @@
                 <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span>Available for Freelance Projects</span>
+              <span data-i18n="heroBadge">Available for Freelance Projects</span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+            <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.18]">
               I build Python automation, full-stack web apps, WordPress tools, and motion graphics that ship fast.
             </h1>
 
-            <p class="mt-5 text-base sm:text-[17px] text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+            <p data-i18n="heroSubtitle" class="mt-5 text-base sm:text-[17px] text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
               Practical engineering for founders, agencies, and store owners—turning manual workflows into clean, maintainable software with fixed-scope milestones and zero fluff.
             </p>
 
@@ -175,7 +190,7 @@
                 href="#projects"
                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors"
               >
-                <span>View Selected Work</span>
+                <span data-i18n="heroCtaWork">View Selected Work</span>
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
                 </svg>
@@ -187,8 +202,8 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-white/[0.12] bg-white dark:bg-surface-dark text-slate-800 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/25 transition-colors"
               >
-                <span>Contact / Book via LaborX</span>
-                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <span data-i18n="heroCtaLaborX">Contact / Book via LaborX</span>
+                <svg class="w-3.5 h-3.5 text-slate-400 rtl-flip" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                 </svg>
               </a>
@@ -196,7 +211,7 @@
           </div>
 
           <!-- Interactive Live Showcase Widget -->
-          <div class="lg:col-span-5">
+          <div class="lg:col-span-5" dir="ltr">
             <div class="rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white/95 dark:bg-surface-dark/95 shadow-xl overflow-hidden">
               <!-- Chrome / Tabs -->
               <div class="px-3.5 py-2.5 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-2 bg-slate-50/80 dark:bg-canvas-dark/60">
@@ -206,9 +221,9 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-white/15"></span>
                 </div>
                 <div class="flex items-center gap-1" role="tablist" aria-label="Interactive capability preview">
-                  <button type="button" class="showcase-tab active" data-showcase-tab="automation" role="tab" aria-selected="true">01 Auto</button>
-                  <button type="button" class="showcase-tab" data-showcase-tab="web" role="tab" aria-selected="false">02 Web/WP</button>
-                  <button type="button" class="showcase-tab" data-showcase-tab="motion" role="tab" aria-selected="false">03 Motion</button>
+                  <button type="button" data-i18n="showcaseTabAuto" class="showcase-tab active" data-showcase-tab="automation" role="tab" aria-selected="true">01 Auto</button>
+                  <button type="button" data-i18n="showcaseTabWeb" class="showcase-tab" data-showcase-tab="web" role="tab" aria-selected="false">02 Web/WP</button>
+                  <button type="button" data-i18n="showcaseTabMotion" class="showcase-tab" data-showcase-tab="motion" role="tab" aria-selected="false">03 Motion</button>
                 </div>
               </div>
 
@@ -315,8 +330,8 @@
               </div>
 
               <div class="px-3.5 py-2 border-t border-slate-200 dark:border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-slate-400 dark:text-slate-500 bg-slate-50/50 dark:bg-canvas-dark/40">
-                <span>Pure CSS/SVG Showcase</span>
-                <span class="text-emerald-600 dark:text-emerald-400">Fixed-Scope Delivery</span>
+                <span data-i18n="showcaseFooterLeft">Pure CSS/SVG Showcase</span>
+                <span data-i18n="showcaseFooterRight" class="text-emerald-600 dark:text-emerald-400">Fixed-Scope Delivery</span>
               </div>
             </div>
           </div>
@@ -324,18 +339,18 @@
 
         <!-- Compact Tech-Stack Strip -->
         <div class="mt-12 pt-8 border-t border-slate-200/80 dark:border-white/[0.06]">
-          <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-500 mb-3">Core Stack</p>
+          <p data-i18n="coreStackLabel" class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-500 mb-3">Core Stack</p>
           <div class="flex flex-wrap gap-2">
-            <span class="stack-pill">Python</span>
-            <span class="stack-pill">React / Next.js</span>
-            <span class="stack-pill">Node.js</span>
-            <span class="stack-pill">Telegram Bots</span>
-            <span class="stack-pill">WordPress / WooCommerce</span>
-            <span class="stack-pill">REST APIs</span>
-            <span class="stack-pill">Web Scraping</span>
-            <span class="stack-pill">Video Editing</span>
-            <span class="stack-pill">Motion Graphics</span>
-            <span class="stack-pill">Catalog &amp; Flyer Design</span>
+            <span data-i18n="stackPython" class="stack-pill">Python</span>
+            <span data-i18n="stackReact" class="stack-pill">React / Next.js</span>
+            <span data-i18n="stackNode" class="stack-pill">Node.js</span>
+            <span data-i18n="stackBots" class="stack-pill">Telegram Bots</span>
+            <span data-i18n="stackWp" class="stack-pill">WordPress / WooCommerce</span>
+            <span data-i18n="stackRest" class="stack-pill">REST APIs</span>
+            <span data-i18n="stackScraping" class="stack-pill">Web Scraping</span>
+            <span data-i18n="stackVideo" class="stack-pill">Video Editing</span>
+            <span data-i18n="stackMotion" class="stack-pill">Motion Graphics</span>
+            <span data-i18n="stackPrint" class="stack-pill">Catalog &amp; Flyer Design</span>
           </div>
         </div>
       </div>
@@ -346,8 +361,8 @@
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Selected Work</p>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+            <p data-i18n="projectsEyebrow" class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Selected Work</p>
+            <h2 data-i18n="projectsHeading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
               Shipped Systems &amp; Client Tools
             </h2>
           </div>
@@ -356,17 +371,17 @@
 
         <!-- Category Filter Pills -->
         <div class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn active" data-filter="All" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-btn" data-filter="Python & Automation" role="tab" aria-selected="false">Python &amp; Automation</button>
-          <button type="button" class="filter-btn" data-filter="Web Apps & Bots" role="tab" aria-selected="false">Web Apps &amp; Bots</button>
-          <button type="button" class="filter-btn" data-filter="WordPress & WooCommerce" role="tab" aria-selected="false">WordPress &amp; WooCommerce</button>
-          <button type="button" class="filter-btn" data-filter="Video & Motion" role="tab" aria-selected="false">Video &amp; Motion</button>
-          <button type="button" class="filter-btn" data-filter="Design & Print" role="tab" aria-selected="false">Design &amp; Print</button>
+          <button type="button" data-i18n="filterAll" class="filter-btn active" data-filter="All" role="tab" aria-selected="true">All</button>
+          <button type="button" data-i18n="filterPython" class="filter-btn" data-filter="Python & Automation" role="tab" aria-selected="false">Python &amp; Automation</button>
+          <button type="button" data-i18n="filterWeb" class="filter-btn" data-filter="Web Apps & Bots" role="tab" aria-selected="false">Web Apps &amp; Bots</button>
+          <button type="button" data-i18n="filterWp" class="filter-btn" data-filter="WordPress & WooCommerce" role="tab" aria-selected="false">WordPress &amp; WooCommerce</button>
+          <button type="button" data-i18n="filterVideo" class="filter-btn" data-filter="Video & Motion" role="tab" aria-selected="false">Video &amp; Motion</button>
+          <button type="button" data-i18n="filterDesign" class="filter-btn" data-filter="Design & Print" role="tab" aria-selected="false">Design &amp; Print</button>
         </div>
 
         <!-- Projects Grid (Populated from projects.json) -->
         <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="col-span-full py-12 text-center text-sm font-mono text-slate-500">Loading projects...</div>
+          <div data-i18n="loadingProjects" class="col-span-full py-12 text-center text-sm font-mono text-slate-500">Loading projects...</div>
         </div>
       </div>
     </section>
@@ -375,8 +390,8 @@
     <section id="services" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-white/[0.06]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="mb-10">
-          <p class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Capabilities</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <p data-i18n="servicesEyebrow" class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Capabilities</p>
+          <h2 data-i18n="servicesHeading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Focused Services, Clean Delivery
           </h2>
         </div>
@@ -390,15 +405,15 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="m6.75 7.5 3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z" />
                 </svg>
               </div>
-              <h3 class="text-base font-semibold text-slate-900 dark:text-white">Python Automation &amp; Scraping</h3>
-              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <h3 data-i18n="srv1Title" class="text-base font-semibold text-slate-900 dark:text-white">Python Automation &amp; Scraping</h3>
+              <p data-i18n="srv1Desc" class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                 Custom scrapers, resilient API pipelines, bulk data cleaning, and packaged desktop utilities that eliminate repetitive manual work.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/[0.06] flex flex-wrap gap-1.5">
-              <span class="tag-badge">Scrapers</span>
-              <span class="tag-badge">ETL Pipelines</span>
-              <span class="tag-badge">Desktop GUIs</span>
+              <span data-i18n="srv1Tag1" class="tag-badge">Scrapers</span>
+              <span data-i18n="srv1Tag2" class="tag-badge">ETL Pipelines</span>
+              <span data-i18n="srv1Tag3" class="tag-badge">Desktop GUIs</span>
             </div>
           </article>
 
@@ -410,15 +425,15 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75 16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
                 </svg>
               </div>
-              <h3 class="text-base font-semibold text-slate-900 dark:text-white">Full-Stack Web &amp; Bots</h3>
-              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <h3 data-i18n="srv2Title" class="text-base font-semibold text-slate-900 dark:text-white">Full-Stack Web &amp; Bots</h3>
+              <p data-i18n="srv2Desc" class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                 Fast React/Next.js dashboards, internal tools, MVPs, and production Telegram or Discord bots with webhook, payment, and LLM integrations.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/[0.06] flex flex-wrap gap-1.5">
-              <span class="tag-badge">React / Next.js</span>
-              <span class="tag-badge">Node.js</span>
-              <span class="tag-badge">Telegram / Discord</span>
+              <span data-i18n="srv2Tag1" class="tag-badge">React / Next.js</span>
+              <span data-i18n="srv2Tag2" class="tag-badge">Node.js</span>
+              <span data-i18n="srv2Tag3" class="tag-badge">Telegram / Discord</span>
             </div>
           </article>
 
@@ -430,15 +445,15 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 0 0 2.25-2.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v2.25A2.25 2.25 0 0 0 6 10.5Zm0 9.75h2.25A2.25 2.25 0 0 0 10.5 18v-2.25a2.25 2.25 0 0 0-2.25-2.25H6a2.25 2.25 0 0 0-2.25 2.25V18A2.25 2.25 0 0 0 6 20.25Zm9.75-9.75H18a2.25 2.25 0 0 0 2.25-2.25V6A2.25 2.25 0 0 0 18 3.75h-2.25A2.25 2.25 0 0 0 13.5 6v2.25a2.25 2.25 0 0 0 2.25 2.25Z" />
                 </svg>
               </div>
-              <h3 class="text-base font-semibold text-slate-900 dark:text-white">WordPress &amp; WooCommerce Engineering</h3>
-              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <h3 data-i18n="srv3Title" class="text-base font-semibold text-slate-900 dark:text-white">WordPress &amp; WooCommerce Engineering</h3>
+              <p data-i18n="srv3Desc" class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                 Bespoke WordPress &amp; WooCommerce plugins, custom checkout/quoting flows, speed optimization, and clean headless or REST API integrations.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/[0.06] flex flex-wrap gap-1.5">
-              <span class="tag-badge">Custom Plugins</span>
-              <span class="tag-badge">WooCommerce</span>
-              <span class="tag-badge">REST / Webhooks</span>
+              <span data-i18n="srv3Tag1" class="tag-badge">Custom Plugins</span>
+              <span data-i18n="srv3Tag2" class="tag-badge">WooCommerce</span>
+              <span data-i18n="srv3Tag3" class="tag-badge">REST / Webhooks</span>
             </div>
           </article>
 
@@ -450,15 +465,15 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
                 </svg>
               </div>
-              <h3 class="text-base font-semibold text-slate-900 dark:text-white">Video Editing &amp; Motion Graphics</h3>
-              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <h3 data-i18n="srv4Title" class="text-base font-semibold text-slate-900 dark:text-white">Video Editing &amp; Motion Graphics</h3>
+              <p data-i18n="srv4Desc" class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                 SaaS product demos, UI motion graphics, high-retention short-form and YouTube edits, plus reusable motion templates and FFmpeg automation.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/[0.06] flex flex-wrap gap-1.5">
-              <span class="tag-badge">Motion Graphics</span>
-              <span class="tag-badge">Product Demos</span>
-              <span class="tag-badge">Video Editing</span>
+              <span data-i18n="srv4Tag1" class="tag-badge">Motion Graphics</span>
+              <span data-i18n="srv4Tag2" class="tag-badge">Product Demos</span>
+              <span data-i18n="srv4Tag3" class="tag-badge">Video Editing</span>
             </div>
           </article>
         </div>
@@ -469,8 +484,8 @@
     <section id="process" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-white/[0.06]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="mb-10">
-          <p class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Workflow &amp; Trust</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <p data-i18n="processEyebrow" class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Workflow &amp; Trust</p>
+          <h2 data-i18n="processHeading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
             How I Work &amp; Safe Escrow Payments
           </h2>
         </div>
@@ -478,25 +493,25 @@
         <!-- 3 Simple Numbered Steps -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
           <div class="card-surface p-6 rounded-xl">
-            <span class="inline-block font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-3">01 / SCOPE</span>
-            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Quick Scope &amp; Fixed Quote</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <span data-i18n="step1Badge" class="inline-block font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-3">01 / SCOPE</span>
+            <h3 data-i18n="step1Title" class="text-base font-semibold text-slate-900 dark:text-white">Quick Scope &amp; Fixed Quote</h3>
+            <p data-i18n="step1Desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               Send your requirements or existing repo. Within 24 hours you get a clear technical breakdown, fixed price, and realistic delivery timeline.
             </p>
           </div>
 
           <div class="card-surface p-6 rounded-xl">
-            <span class="inline-block font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-3">02 / BUILD</span>
-            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Milestone Delivery &amp; Live Preview</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <span data-i18n="step2Badge" class="inline-block font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-3">02 / BUILD</span>
+            <h3 data-i18n="step2Title" class="text-base font-semibold text-slate-900 dark:text-white">Milestone Delivery &amp; Live Preview</h3>
+            <p data-i18n="step2Desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               I build in focused milestones with staging previews, Loom/screen recordings, or test builds so you can verify progress before final sign-off.
             </p>
           </div>
 
           <div class="card-surface p-6 rounded-xl">
-            <span class="inline-block font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-3">03 / HANDOFF</span>
-            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Safe Release &amp; Clean Handoff</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <span data-i18n="step3Badge" class="inline-block font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-3">03 / HANDOFF</span>
+            <h3 data-i18n="step3Title" class="text-base font-semibold text-slate-900 dark:text-white">Safe Release &amp; Clean Handoff</h3>
+            <p data-i18n="step3Desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               Once tested and approved, you release escrow and receive full source code, setup docs, environment templates, and post-launch support.
             </p>
           </div>
@@ -510,14 +525,14 @@
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
                 </svg>
-                <span>Buyer Protection &amp; Crypto Escrow</span>
+                <span data-i18n="escrowBadge">Buyer Protection &amp; Crypto Escrow</span>
               </div>
-              <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+              <h3 data-i18n="escrowTitle" class="text-lg font-semibold text-slate-900 dark:text-white">
                 Zero upfront risk with smart-contract escrow
               </h3>
               <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                Payments are accepted in <span class="font-mono font-medium">USDT</span>, <span class="font-mono font-medium">USDC</span>, or <span class="font-mono font-medium">BTC</span> via <strong class="font-semibold text-slate-900 dark:text-white">LaborX</strong> or <strong class="font-semibold text-slate-900 dark:text-white">CryptoTask</strong> smart-contract escrow.
-                <span class="italic">“Funds stay locked in escrow and are only released once you review and approve the deliverables.”</span>
+                <span data-i18n="escrowDescBefore">Payments are accepted in </span><span class="font-mono font-medium" dir="ltr">USDT</span>, <span class="font-mono font-medium" dir="ltr">USDC</span>, / <span class="font-mono font-medium" dir="ltr">BTC</span><span data-i18n="escrowDescMid"> via </span><strong class="font-semibold text-slate-900 dark:text-white">LaborX</strong><span data-i18n="escrowDescOr"> or </span><strong class="font-semibold text-slate-900 dark:text-white">CryptoTask</strong><span data-i18n="escrowDescEnd"> smart-contract escrow. </span>
+                <span data-i18n="escrowQuote" class="italic">“Funds stay locked in escrow and are only released once you review and approve the deliverables.”</span>
               </p>
             </div>
 
@@ -528,8 +543,8 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors"
               >
-                <span>Open LaborX</span>
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <span data-i18n="escrowBtnLaborX">Open LaborX</span>
+                <svg class="w-3.5 h-3.5 rtl-flip" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                 </svg>
               </a>
@@ -539,7 +554,7 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-white/[0.14] bg-white dark:bg-surface-dark text-slate-800 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/25 transition-colors"
               >
-                <span>CryptoTask</span>
+                <span data-i18n="escrowBtnCryptoTask">CryptoTask</span>
               </a>
             </div>
           </div>
@@ -551,11 +566,11 @@
     <section id="contact" class="py-16 sm:py-20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="mb-10">
-          <p class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Direct Contact</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <p data-i18n="contactEyebrow" class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Direct Contact</p>
+          <h2 data-i18n="contactHeading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Start a Conversation
           </h2>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          <p data-i18n="contactSubtitle" class="mt-2 text-sm text-slate-600 dark:text-slate-400">
             No slow contact forms. Message me directly or copy a handle below—I typically reply within a few hours.
           </p>
         </div>
@@ -564,13 +579,14 @@
           <!-- LaborX Profile -->
           <div class="card-surface p-5 rounded-xl flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <p class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">Escrow Platform</p>
-              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">LaborX Profile</h3>
-              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">laborx.com/freelancers/users/id482323</p>
+              <p data-i18n="contactLaborXType" class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">Escrow Platform</p>
+              <h3 data-i18n="contactLaborXTitle" class="text-sm font-semibold text-slate-900 dark:text-white">LaborX Profile</h3>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5" dir="ltr">laborx.com/freelancers/users/id482323</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button
                 type="button"
+                data-i18n="btnCopy"
                 data-copy="https://laborx.com/freelancers/users/id482323"
                 data-label="LaborX URL"
                 class="copy-btn"
@@ -582,6 +598,7 @@
                 href="https://laborx.com/freelancers/users/id482323"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n="contactLaborXBtn"
                 class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors"
               >
                 Book
@@ -592,13 +609,14 @@
           <!-- Telegram -->
           <div class="card-surface p-5 rounded-xl flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-1">Fastest Chat</p>
-              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Telegram</h3>
-              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">@HasanMfar</p>
+              <p data-i18n="contactTgType" class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-1">Fastest Chat</p>
+              <h3 data-i18n="contactTgTitle" class="text-sm font-semibold text-slate-900 dark:text-white">Telegram</h3>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5" dir="ltr">@HasanMfar</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button
                 type="button"
+                data-i18n="btnCopy"
                 data-copy="@HasanMfar"
                 data-label="Telegram handle"
                 class="copy-btn"
@@ -610,6 +628,7 @@
                 href="https://t.me/HasanMfar"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n="contactTgBtn"
                 class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-white/[0.12] text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/25 transition-colors"
               >
                 Message
@@ -620,13 +639,14 @@
           <!-- Reddit -->
           <div class="card-surface p-5 rounded-xl flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Reddit DMs</p>
-              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Reddit</h3>
-              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">u/curious-quick-fox</p>
+              <p data-i18n="contactRedditType" class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Reddit DMs</p>
+              <h3 data-i18n="contactRedditTitle" class="text-sm font-semibold text-slate-900 dark:text-white">Reddit</h3>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5" dir="ltr">u/curious-quick-fox</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button
                 type="button"
+                data-i18n="btnCopy"
                 data-copy="u/curious-quick-fox"
                 data-label="Reddit username"
                 class="copy-btn"
@@ -638,6 +658,7 @@
                 href="https://www.reddit.com/user/curious-quick-fox"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n="contactRedditBtn"
                 class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-white/[0.12] text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/25 transition-colors"
               >
                 Profile
@@ -648,13 +669,14 @@
           <!-- Discord / Email -->
           <div class="card-surface p-5 rounded-xl flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Discord &amp; Email</p>
-              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">your_discord_handle</h3>
-              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">vibequest.was.taken@gmail.com</p>
+              <p data-i18n="contactEmailType" class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Discord &amp; Email</p>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white" dir="ltr">your_discord_handle</h3>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5" dir="ltr">vibequest.was.taken@gmail.com</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button
                 type="button"
+                data-i18n="btnDiscord"
                 data-copy="your_discord_handle"
                 data-label="Discord handle"
                 class="copy-btn"
@@ -664,6 +686,7 @@
               </button>
               <button
                 type="button"
+                data-i18n="btnEmail"
                 data-copy="vibequest.was.taken@gmail.com"
                 data-label="Email address"
                 class="copy-btn"
@@ -681,11 +704,11 @@
   <!-- Footer -->
   <footer class="border-t border-slate-200/80 dark:border-white/[0.06] py-8">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500 dark:text-slate-500">
-      <p>&copy; <span id="year-now"></span> Hasan.dev — Built for fast, reliable delivery.</p>
+      <p>&copy; <span id="year-now"></span> <span data-i18n="footerCopy">Hasan.dev — Built for fast, reliable delivery.</span></p>
       <div class="flex items-center gap-5">
-        <a href="https://github.com/HasanMfar" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">GitHub</a>
-        <a href="https://laborx.com/freelancers/users/id482323" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">LaborX</a>
-        <a href="#top" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">Back to top &uarr;</a>
+        <a href="https://github.com/HasanMfar" target="_blank" rel="noopener noreferrer" data-i18n="footerGithub" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">GitHub</a>
+        <a href="https://laborx.com/freelancers/users/id482323" target="_blank" rel="noopener noreferrer" data-i18n="footerLaborX" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">LaborX</a>
+        <a href="#top" data-i18n="footerTop" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">Back to top &uarr;</a>
       </div>
     </div>
   </footer>
@@ -730,27 +753,27 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-4 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-canvas-dark/60">
-            <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5">Problem</p>
+            <p data-i18n="modalProblem" class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5">Problem</p>
             <p id="modal-problem" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
           </div>
           <div class="p-4 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-canvas-dark/60">
-            <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">Solution</p>
+            <p data-i18n="modalSolution" class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">Solution</p>
             <p id="modal-solution" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
           </div>
         </div>
 
         <div>
-          <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2">Technical Highlights</p>
+          <p data-i18n="modalHighlights" class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2">Technical Highlights</p>
           <ul id="modal-highlights" class="space-y-2 text-slate-700 dark:text-slate-300"></ul>
         </div>
 
         <div id="modal-architecture-wrap" class="p-3.5 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-canvas-dark/60">
-          <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1">Architecture</p>
-          <p id="modal-architecture" class="font-mono text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+          <p data-i18n="modalArchitecture" class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1">Architecture</p>
+          <p id="modal-architecture" dir="ltr" class="font-mono text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
         </div>
 
         <div>
-          <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2">Tech Stack</p>
+          <p data-i18n="modalStack" class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2">Tech Stack</p>
           <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
@@ -762,6 +785,7 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
 
+  <script src="./i18n.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
