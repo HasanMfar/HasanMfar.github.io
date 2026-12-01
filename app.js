@@ -98,6 +98,8 @@
     const isFa = currentLang === 'fa';
     const tgUrl = 'https://t.me/HasanMfar';
     const laborxUrl = 'https://laborx.com/freelancers/users/id482323';
+    const ponishaUrl = 'https://ponisha.ir';
+    const cryptotaskUrl = 'https://cryptotask.org/';
 
     ['header-cta', 'mobile-cta'].forEach(function (id) {
       const el = document.getElementById(id);
@@ -116,20 +118,40 @@
     const heroSec = document.getElementById('hero-secondary-cta');
     if (heroSec) heroSec.href = isFa ? tgUrl : laborxUrl;
 
+    const escrowDesc = document.getElementById('escrow-desc');
+    if (escrowDesc && t('escrowHtml')) {
+      escrowDesc.innerHTML = t('escrowHtml');
+    }
+
     const escrowPrimary = document.getElementById('escrow-primary-cta');
     if (escrowPrimary) escrowPrimary.href = isFa ? tgUrl : laborxUrl;
 
+    const escrowSecondary = document.getElementById('escrow-secondary-cta');
+    if (escrowSecondary) escrowSecondary.href = isFa ? ponishaUrl : cryptotaskUrl;
+
+    const footerPlatform = document.getElementById('footer-platform-link');
+    if (footerPlatform) footerPlatform.href = isFa ? ponishaUrl : laborxUrl;
+
     const tgCard = document.getElementById('contact-card-telegram');
     const lxCard = document.getElementById('contact-card-laborx');
+    const lxSub = document.getElementById('contact-laborx-sub');
+    const lxCopy = document.getElementById('contact-laborx-copy');
+    const karlancerBtn = document.getElementById('contact-karlancer-btn');
     const tgBtn = document.getElementById('contact-tg-btn');
     const lxBtn = document.getElementById('contact-laborx-btn');
     const primaryBtnCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors';
     const secondaryBtnCls = 'px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-white/[0.12] text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/25 transition-colors';
 
     if (tgCard) tgCard.classList.toggle('order-first', isFa);
-    if (lxCard) lxCard.classList.toggle('order-last', isFa);
+    if (lxCard) lxCard.classList.toggle('order-2', isFa);
+    if (lxSub) lxSub.textContent = isFa ? 'ponisha.ir • karlancer.com' : 'laborx.com/freelancers/users/id482323';
+    if (lxCopy) lxCopy.classList.toggle('hidden', isFa);
+    if (karlancerBtn) karlancerBtn.classList.toggle('hidden', !isFa);
+    if (lxBtn) {
+      lxBtn.href = isFa ? ponishaUrl : laborxUrl;
+      lxBtn.className = isFa ? secondaryBtnCls : primaryBtnCls;
+    }
     if (tgBtn) tgBtn.className = isFa ? primaryBtnCls : secondaryBtnCls;
-    if (lxBtn) lxBtn.className = isFa ? secondaryBtnCls : primaryBtnCls;
 
     if (allProjects.length > 0) {
       renderProjects(activeFilter);

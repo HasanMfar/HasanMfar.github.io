@@ -532,9 +532,9 @@
               <h3 data-i18n="escrowTitle" class="text-lg font-semibold text-slate-900 dark:text-white">
                 Zero upfront risk with smart-contract escrow
               </h3>
-              <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                <span data-i18n="escrowDescBefore">Payments are accepted in </span><span class="font-mono font-medium" dir="ltr">USDT</span>, <span class="font-mono font-medium" dir="ltr">USDC</span>, / <span class="font-mono font-medium" dir="ltr">BTC</span><span data-i18n="escrowDescMid"> via </span><strong class="font-semibold text-slate-900 dark:text-white">LaborX</strong><span data-i18n="escrowDescOr"> or </span><strong class="font-semibold text-slate-900 dark:text-white">CryptoTask</strong><span data-i18n="escrowDescEnd"> smart-contract escrow. </span>
-                <span data-i18n="escrowQuote" class="italic">“Funds stay locked in escrow and are only released once you review and approve the deliverables.”</span>
+              <p id="escrow-desc" class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Payments are accepted in <span class="font-mono font-medium" dir="ltr">USDT</span>, <span class="font-mono font-medium" dir="ltr">USDC</span>, or <span class="font-mono font-medium" dir="ltr">BTC</span> via <strong class="font-semibold text-slate-900 dark:text-white">LaborX</strong> or <strong class="font-semibold text-slate-900 dark:text-white">CryptoTask</strong> smart-contract escrow.
+                <span class="italic">“Funds stay locked in escrow and are only released once you review and approve the deliverables.”</span>
               </p>
             </div>
 
@@ -552,6 +552,7 @@
                 </svg>
               </a>
               <a
+                id="escrow-secondary-cta"
                 href="https://cryptotask.org/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -579,15 +580,16 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- LaborX Profile -->
+          <!-- LaborX / Ponisha + Karlancer Profile -->
           <div id="contact-card-laborx" class="card-surface p-5 rounded-xl flex items-center justify-between gap-4">
             <div class="min-w-0">
               <p data-i18n="contactLaborXType" class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">Escrow Platform</p>
               <h3 data-i18n="contactLaborXTitle" class="text-sm font-semibold text-slate-900 dark:text-white">LaborX Profile</h3>
-              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5" dir="ltr">laborx.com/freelancers/users/id482323</p>
+              <p id="contact-laborx-sub" class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5" dir="ltr">laborx.com/freelancers/users/id482323</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button
+                id="contact-laborx-copy"
                 type="button"
                 data-i18n="btnCopy"
                 data-copy="https://laborx.com/freelancers/users/id482323"
@@ -597,6 +599,15 @@
               >
                 Copy
               </button>
+              <a
+                id="contact-karlancer-btn"
+                href="https://www.karlancer.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hidden px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-white/[0.12] text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/25 transition-colors"
+              >
+                کارلنسر
+              </a>
               <a
                 id="contact-laborx-btn"
                 href="https://laborx.com/freelancers/users/id482323"
@@ -713,7 +724,7 @@
       <div class="flex items-center gap-5">
         <a href="https://t.me/HasanMfar" target="_blank" rel="noopener noreferrer" dir="ltr" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">@HasanMfar</a>
         <a href="https://github.com/HasanMfar" target="_blank" rel="noopener noreferrer" data-i18n="footerGithub" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">GitHub</a>
-        <a href="https://laborx.com/freelancers/users/id482323" target="_blank" rel="noopener noreferrer" data-i18n="footerLaborX" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">LaborX</a>
+        <a id="footer-platform-link" href="https://laborx.com/freelancers/users/id482323" target="_blank" rel="noopener noreferrer" data-i18n="footerLaborX" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">LaborX</a>
         <a href="#top" data-i18n="footerTop" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">Back to top &uarr;</a>
       </div>
     </div>
