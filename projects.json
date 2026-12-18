@@ -152,8 +152,8 @@
     }
   },
   {
-    "id": "nerkhnegar-woo-smart-quote",
-    "title": "Nerkhnegar — WooCommerce Smart Quoting & Proforma Invoice System",
+    "id": "gheymatkav-woo-smart-quote",
+    "title": "Gheymatkav — WooCommerce Smart Quoting & Proforma Invoice System",
     "category": "WordPress & WooCommerce",
     "year": "2026",
     "deliverable": "Custom WooCommerce Plugin & Companion Android App",
@@ -172,12 +172,44 @@
       "Paired with a companion Android app for on-the-go quote notifications and management."
     ],
     "architecture": "WordPress Hook Layer -> Nonce-Verified AJAX -> WooCommerce Order/Invoice Engine -> Android Companion App",
-    "image": "./assets/nerkhnegar-demo.png",
+    "image": "./assets/gheymatkav-overview.jpg",
+    "gallery": [
+      {
+        "src": "./assets/gheymatkav-overview.jpg",
+        "label": "Product Overview",
+        "label_fa": "نمای کلی محصول"
+      },
+      {
+        "src": "./assets/gheymatkav-admin-dashboard.png",
+        "label": "WordPress Admin Dashboard",
+        "label_fa": "پیشخوان مدیریت وردپرس"
+      },
+      {
+        "src": "./assets/gheymatkav-quote-cart.png",
+        "label": "Storefront Quote Basket",
+        "label_fa": "سبد استعلام قیمت فروشگاه"
+      },
+      {
+        "src": "./assets/gheymatkav-admin-pricing.png",
+        "label": "Admin Pricing Desk",
+        "label_fa": "میز قیمت‌گذاری مدیر"
+      },
+      {
+        "src": "./assets/gheymatkav-proforma-pdf.png",
+        "label": "11-Column PDF Proforma",
+        "label_fa": "پیش‌فاکتور PDF ۱۱ ستونه"
+      },
+      {
+        "src": "./assets/gheymatkav-android-connect.png",
+        "label": "Android App & QR Pairing",
+        "label_fa": "اپلیکیشن اندروید و اتصال QR"
+      }
+    ],
     "previewType": "plugin",
-    "githubUrl": "https://github.com/HasanMfar/nerkhnegar-demo",
-    "liveUrl": "https://hasanmfar.github.io/nerkhnegar-demo/",
+    "githubUrl": "https://github.com/HasanMfar/gheymatkav-demo",
+    "liveUrl": "https://quote.rubahak.ir/",
     "fa": {
-      "title": "نرخ‌نگار — سامانه هوشمند استعلام قیمت و صدور پیش‌فاکتور ووکامرس",
+      "title": "قیمتکاو — سامانه هوشمند استعلام قیمت و صدور پیش‌فاکتور ووکامرس",
       "deliverable": "افزونه اختصاصی ووکامرس + اپلیکیشن همراه اندروید",
       "problem": "فروشگاه‌های B2B در وردپرس برای دریافت استعلام قیمت (RFQ) و صدور پیش‌فاکتور رسمی نیازمند یک جریان سریع و سبک بدون افزونه‌های کند و ناهماهنگ بودند.",
       "solution": "توسعه افزونه کاملاً مبتنی بر هوک‌های ووکامرس برای استعلام قیمت و تولید پیش‌فاکتور PDF رسمی، همراه با اپلیکیشن اندروید مدیر فروش و دموی تعاملی.",
@@ -375,13 +407,13 @@
     }
   },
   {
-    "id": "motion-nerkhnegar-en",
-    "title": "Nerkhnegar B2B Quoting — English SaaS Explainer Reel (16:9)",
+    "id": "motion-gheymatkav-en",
+    "title": "Gheymatkav B2B Quoting — English SaaS Explainer Reel (16:9)",
     "category": "Video & Motion",
     "year": "2026",
-    "deliverable": "20s 16:9 English Product Promo Reel",
+    "deliverable": "20s 1080p60 English Product Promo Reel",
     "problem": "B2B WooCommerce store owners needed to grasp a multi-device workflow (Web Quote Desk -> mPDF Proforma -> Android Companion -> Telegram/Bale) in under 20 seconds.",
-    "solution": "Produced a tight 20-second English UI motion reel pairing clean desktop dashboard animations, live price-entry cursor choreography, and an Android device showcase.",
+    "solution": "Produced a tight 20-second 1080p60 English UI motion reel pairing clean desktop dashboard animations, live price-entry cursor choreography, and an Android device showcase.",
     "stack": [
       "Motion Graphics",
       "SaaS Explainer",
@@ -392,35 +424,35 @@
     "highlights": [
       "Visualizes quote conversion trends, instant 11-column official mPDF proforma generation, and one-tap Android pricing.",
       "Built for B2B outreach, landing page hero loops, and technical portfolio demos.",
-      "Clean 1280x720p30 master optimized to 3.6 MB with faststart moov-atom playback."
+      "Crisp 1920x1080p60 master (9.3 MB) with faststart moov-atom edge streaming."
     ],
-    "architecture": "Web & Android UI Frames -> Motion Graphics & Cursor Pass -> SFX Mix -> 3.6 MB Faststart MP4",
-    "image": "./assets/reel-nerkhnegar-en.jpg",
+    "architecture": "Web & Android UI Frames -> 60fps Motion & Cursor Pass -> SFX Mix -> 9.3 MB Faststart MP4",
+    "image": "./assets/gheymatkav-reel-en.jpg",
     "previewType": "video",
-    "githubUrl": "https://github.com/HasanMfar/nerkhnegar-demo",
-    "liveUrl": "https://hasanmfar.github.io/nerkhnegar-demo/",
-    "videoUrl": "https://hasan-media.pages.dev/nerkhnegar-smart-quoting-en.mp4",
+    "githubUrl": "https://github.com/HasanMfar/gheymatkav-demo",
+    "liveUrl": "https://quote.rubahak.ir/",
+    "videoUrl": "https://hasan-media.pages.dev/gheymatkav-smart-quoting-en.mp4",
     "fa": {
-      "title": "نرخ‌نگار (نسخه انگلیسی) — ویدیوی معرفی سیستم استعلام و پیش‌فاکتور",
-      "deliverable": "ویدیوی موشن ۲۰ ثانیه‌ای 16:9 انگلیسی",
-      "problem": "مدیران فروشگاه‌های B2B نیاز داشتند کل فرآیند چنددستگاهی نرخ‌نگار (پنل وب -> صدور PDF رسمی -> اپ اندروید -> ارسال در تلگرام و بله) را در کمتر از ۲۰ ثانیه درک کنند.",
-      "solution": "تولید ویدیوی موشن ۲۰ ثانیه‌ای انگلیسی با انیمیشن داشبورد قیمت‌گذاری، حرکت دقیق نشانگر ماوس و نمایش هماهنگ اپلیکیشن اندروید.",
+      "title": "قیمتکاو (نسخه انگلیسی) — ویدیوی معرفی سیستم استعلام و پیش‌فاکتور",
+      "deliverable": "ویدیوی موشن ۲۰ ثانیه‌ای 1080p60 انگلیسی",
+      "problem": "مدیران فروشگاه‌های B2B نیاز داشتند کل فرآیند چنددستگاهی قیمتکاو (پنل وب -> صدور PDF رسمی -> اپ اندروید -> ارسال در تلگرام و بله) را در کمتر از ۲۰ ثانیه درک کنند.",
+      "solution": "تولید ویدیوی موشن ۲۰ ثانیه‌ای 1080p60 انگلیسی با انیمیشن داشبورد قیمت‌گذاری، حرکت دقیق نشانگر ماوس و نمایش هماهنگ اپلیکیشن اندروید.",
       "highlights": [
         "نمایش گرافیکی نرخ تبدیل استعلام‌ها، صدور پیش‌فاکتور رسمی ۱۱ ستونه mPDF و قیمت‌گذاری آنی در موبایل.",
         "مناسب معرفی بین‌المللی، صفحات فرود محصول و دموی سریع برای کارفرمایان.",
-        "خروجی سبک ۳.۶ مگابایتی 720p30 با تنظیمات faststart برای استریم سریع."
+        "خروجی باکیفیت 1920x1080 با نرخ ۶۰ فریم (۹.۳ مگابایت) و تنظیمات faststart برای استریم سریع."
       ],
-      "architecture": "Web & Android UI Frames -> Motion & Cursor Choreography -> SFX Mix -> 3.6 MB Faststart MP4"
+      "architecture": "Web & Android UI Frames -> 60fps Motion & Cursor -> SFX Mix -> 9.3 MB Faststart MP4"
     }
   },
   {
-    "id": "motion-nerkhnegar-fa",
-    "title": "Nerkhnegar B2B Quoting — Persian RTL Explainer Reel (16:9)",
+    "id": "motion-gheymatkav-fa",
+    "title": "Gheymatkav B2B Quoting — Persian RTL Explainer Reel (16:9)",
     "category": "Video & Motion",
     "year": "2026",
-    "deliverable": "20s 16:9 Persian RTL Product Promo Reel",
+    "deliverable": "20s 1080p60 Persian RTL Product Promo Reel",
     "problem": "Localizing technical SaaS promo reels into Persian requires proper RTL visual hierarchy, Farsi numeral formatting, and mirrored UI flow—not just swapped subtitles.",
-    "solution": "Produced the dedicated Persian RTL edition of the Nerkhnegar explainer with native Farsi typography, mirrored Android/dashboard staging, and localized pacing.",
+    "solution": "Produced the dedicated 1080p60 Persian RTL edition of the Gheymatkav explainer with native Farsi typography, mirrored Android/dashboard staging, and localized pacing.",
     "stack": [
       "Motion Graphics",
       "RTL Localization",
@@ -431,25 +463,25 @@
     "highlights": [
       "Full RTL motion adaptation including mirrored mobile framing, Persian numeric dashboards, and native typography.",
       "Demonstrates instant Toman pricing updates pushed directly from Android to Telegram and Bale.",
-      "Delivered as a lightweight 3.5 MB faststart MP4 streamed cleanly from Cloudflare Pages."
+      "Delivered as a crisp 1920x1080p60 (9.1 MB) faststart MP4 streamed cleanly from Cloudflare Pages."
     ],
-    "architecture": "Mirrored RTL Motion Comps -> Persian UI Data Layer -> Localized Mastering -> 3.5 MB Faststart MP4",
-    "image": "./assets/reel-nerkhnegar-fa.jpg",
+    "architecture": "Mirrored RTL Motion Comps -> Persian UI Data Layer -> 60fps Mastering -> 9.1 MB Faststart MP4",
+    "image": "./assets/gheymatkav-reel-fa.jpg",
     "previewType": "motion",
-    "githubUrl": "https://github.com/HasanMfar/nerkhnegar-demo",
-    "liveUrl": "https://hasanmfar.github.io/nerkhnegar-demo/",
-    "videoUrl": "https://hasan-media.pages.dev/nerkhnegar-smart-quoting-fa.mp4",
+    "githubUrl": "https://github.com/HasanMfar/gheymatkav-demo",
+    "liveUrl": "https://quote.rubahak.ir/",
+    "videoUrl": "https://hasan-media.pages.dev/gheymatkav-smart-quoting-fa.mp4",
     "fa": {
-      "title": "نرخ‌نگار (نسخه فارسی RTL) — ویدیوی معرفی سامانه هوشمند قیمت‌گذاری",
-      "deliverable": "ویدیوی موشن ۲۰ ثانیه‌ای 16:9 فارسی",
+      "title": "قیمتکاو (نسخه فارسی RTL) — ویدیوی معرفی سامانه هوشمند قیمت‌گذاری",
+      "deliverable": "ویدیوی موشن ۲۰ ثانیه‌ای 1080p60 فارسی",
       "problem": "بومی‌سازی موشن‌گرافیک‌های فنی به زبان فارسی نیازمند معماری صحیح چیدمان راست‌به‌چپ، اعداد فارسی و قاب‌آرایی بومی موبایل است، نه صرفاً ترجمه زیرنویس.",
-      "solution": "تولید نسخه اختصاصی فارسی (RTL) تیزر نرخ‌نگار با تایپوگرافی استاندارد فارسی، قاب‌آرایی راست‌چین پنل وب و اپ اندروید و ریتم هماهنگ.",
+      "solution": "تولید نسخه اختصاصی 1080p60 فارسی (RTL) تیزر قیمتکاو با تایپوگرافی استاندارد فارسی، قاب‌آرایی راست‌چین پنل وب و اپ اندروید و ریتم هماهنگ.",
       "highlights": [
         "انطباق کامل موشن در چیدمان راست‌چپ، اعداد فارسی داشبورد و چیدمان بومی صفحه موبایل.",
         "نمایش تغییر لحظه‌ای قیمت به تومان در اپ اندروید و ارسال خودکار به خریدار در تلگرام و بله.",
-        "فشرده‌سازی استاندارد به ۳.۵ مگابایت با استریم فوری از Cloudflare Pages."
+        "خروجی 1920x1080 با نرخ ۶۰ فریم (۹.۱ مگابایت) و استریم فوری از Cloudflare Pages."
       ],
-      "architecture": "Mirrored RTL Motion Comps -> Persian UI Data Layer -> Localized Mastering -> 3.5 MB Faststart MP4"
+      "architecture": "Mirrored RTL Motion Comps -> Persian UI Data Layer -> 60fps Mastering -> 9.1 MB Faststart MP4"
     }
   }
 ]
