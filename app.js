@@ -8,7 +8,7 @@
   const mobileMenu = document.getElementById('mobile-menu');
   const projectsGrid = document.getElementById('projects-grid');
   const projectCountEl = document.getElementById('project-count');
-  const filterButtons = document.querySelectorAll('.filter-btn');
+  const showAllBtn = document.getElementById('show-all-projects');
   const yearNowEl = document.getElementById('year-now');
 
   // Modal elements
@@ -33,7 +33,9 @@
   const toastContainer = document.getElementById('toast-container');
 
   let allProjects = [];
-  let activeFilter = getInitialCategoryFromUrl();
+  let showAllProjects = false;
+  let firstRenderDone = false;
+  const FEATURED_COUNT = 6;
   let activeModalProjectId = null;
   let currentLang = html.getAttribute('lang') === 'fa' ? 'fa' : 'en';
 
@@ -91,6 +93,20 @@
       }
     });
 
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n-alt');
+      if (key) {
+        el.setAttribute('alt', t(key));
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n-aria');
+      if (key) {
+        el.setAttribute('aria-label', t(key));
+      }
+    });
+
     if (yearNowEl) {
       yearNowEl.textContent = formatYear(new Date().getFullYear());
     }
@@ -99,6 +115,7 @@
     const tgUrl = 'https://t.me/HasanMfar';
     const laborxUrl = 'https://laborx.com/freelancers/users/id482323';
     const ponishaUrl = 'https://ponisha.ir';
+    const karlancerUrl = 'https://www.karlancer.com';
     const cryptotaskUrl = 'https://cryptotask.org/';
 
     ['header-cta', 'mobile-cta'].forEach(function (id) {
@@ -109,14 +126,24 @@
         el.target = '_blank';
         el.rel = 'noopener noreferrer';
       } else {
-        el.href = '#process';
+        el.href = '#contact';
         el.removeAttribute('target');
         el.removeAttribute('rel');
       }
     });
 
     const heroSec = document.getElementById('hero-secondary-cta');
-    if (heroSec) heroSec.href = isFa ? tgUrl : laborxUrl;
+    if (heroSec) {
+      if (isFa) {
+        heroSec.href = tgUrl;
+        heroSec.target = '_blank';
+        heroSec.rel = 'noopener noreferrer';
+      } else {
+        heroSec.href = '#contact';
+        heroSec.removeAttribute('target');
+        heroSec.removeAttribute('rel');
+      }
+    }
 
     const escrowDesc = document.getElementById('escrow-desc');
     if (escrowDesc && t('escrowHtml')) {
@@ -132,71 +159,27 @@
     const footerPlatform = document.getElementById('footer-platform-link');
     if (footerPlatform) footerPlatform.href = isFa ? ponishaUrl : laborxUrl;
 
-    const tgCard = document.getElementById('contact-card-telegram');
-    const lxCard = document.getElementById('contact-card-laborx');
     const lxSub = document.getElementById('contact-laborx-sub');
     const lxCopy = document.getElementById('contact-laborx-copy');
     const karlancerBtn = document.getElementById('contact-karlancer-btn');
     const tgBtn = document.getElementById('contact-tg-btn');
     const lxBtn = document.getElementById('contact-laborx-btn');
-    const primaryBtnCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors';
-    const secondaryBtnCls = 'px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-white/[0.12] text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-white/25 transition-colors';
 
-    if (tgCard) tgCard.classList.toggle('order-first', isFa);
-    if (lxCard) lxCard.classList.toggle('order-2', isFa);
     if (lxSub) lxSub.textContent = isFa ? 'ponisha.ir • karlancer.com' : 'laborx.com/freelancers/users/id482323';
     if (lxCopy) lxCopy.classList.toggle('hidden', isFa);
+    if (karlancerBtn) karlancerBtn.href = karlancerUrl;
     if (karlancerBtn) karlancerBtn.classList.toggle('hidden', !isFa);
-    if (lxBtn) {
-      lxBtn.href = isFa ? ponishaUrl : laborxUrl;
-      lxBtn.className = isFa ? secondaryBtnCls : primaryBtnCls;
-    }
-    if (tgBtn) tgBtn.className = isFa ? primaryBtnCls : secondaryBtnCls;
+    if (lxBtn) lxBtn.href = isFa ? ponishaUrl : laborxUrl;
+    if (tgBtn) tgBtn.href = tgUrl;
 
     if (allProjects.length > 0) {
-      renderProjects(activeFilter);
+      renderProjects();
       if (activeModalProjectId && modal && !modal.classList.contains('hidden')) {
         openModal(activeModalProjectId, false);
       }
     }
   }
 
-  function getInitialCategoryFromUrl() {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const raw = (params.get('cat') || params.get('category') || '').toLowerCase().trim();
-      const map = {
-        python: 'Python & Automation',
-        automation: 'Python & Automation',
-        web: 'Web Apps & Bots',
-        bots: 'Web Apps & Bots',
-        apps: 'Web Apps & Bots',
-        wordpress: 'WordPress & WooCommerce',
-        wp: 'WordPress & WooCommerce',
-        woo: 'WordPress & WooCommerce',
-        woocommerce: 'WordPress & WooCommerce',
-        video: 'Video & Motion',
-        motion: 'Video & Motion',
-        design: 'Design & Print',
-        print: 'Design & Print',
-        brand: 'Design & Print',
-        catalog: 'Design & Print',
-      };
-      return map[raw] || 'All';
-    } catch (e) {
-      return 'All';
-    }
-  }
-
-  function syncFilterButtons(selected) {
-    filterButtons.forEach(function (b) {
-      const isSelected = (b.getAttribute('data-filter') || 'All') === selected;
-      b.classList.toggle('active', isSelected);
-      b.setAttribute('aria-selected', String(isSelected));
-    });
-  }
-
-  syncFilterButtons(activeFilter);
   applyLanguage(currentLang, false);
 
   if (langToggleBtn) {
@@ -323,225 +306,226 @@
     return /\.(mp4|webm|mov|m4v)(\?.*)?(#.*)?$/i.test(String(url).trim());
   }
 
-  // 6. Wireframe / Animated Motion Preview (when project.image is empty)
+  // 6. Project Preview Graphic
   function renderPreviewGraphic(project) {
     const title = pField(project, 'title');
     if (project.image) {
       const objectPos = project.previewType === 'design' ? 'object-center' : 'object-top';
       const playBadge = project.videoUrl
-        ? '<span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 border border-cyan-400/40 text-[10px] font-mono font-medium text-cyan-300 backdrop-blur-sm shadow-md">' +
-            '<span class="text-cyan-400">&#9654;</span> ' + escapeHtml(t('cardWatchReel')) +
+        ? '<span class="pointer-events-none absolute bottom-1.5 end-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-950/80 text-[9px] font-mono font-medium text-white">' +
+          '<svg class="w-2 h-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+          escapeHtml(t('cardWatchReel')) +
           '</span>'
         : '';
       return (
-        '<div class="relative w-full h-full">' +
+        '<span class="relative block w-full h-full">' +
           '<img src="' +
           escapeHtml(project.image) +
           '" alt="' +
           escapeHtml(title) +
           ' preview" loading="lazy" class="w-full h-full object-cover ' +
           objectPos +
-          ' transition-transform duration-300 group-hover:scale-[1.03]" />' +
+          '" />' +
           playBadge +
-        '</div>'
+        '</span>'
       );
     }
 
-    const typeLabel =
-      project.previewType === 'desktop'
-        ? 'desktop-suite.py'
-        : project.previewType === 'bot'
-        ? 'telegram-webhook.ts'
-        : project.previewType === 'plugin'
-        ? 'woocommerce-hooks.php'
-        : project.previewType === 'video'
-        ? 'product-demo.aep'
-        : project.previewType === 'motion'
-        ? 'motion-timeline.prproj'
-        : 'dashboard-app.tsx';
-
-    const isVideoPreview =
-      project.previewType === 'video' || project.previewType === 'motion';
-
-    const middleBlock = isVideoPreview
-      ? '<div class="relative space-y-2 my-auto py-2.5 px-2.5 rounded-lg border border-slate-200/80 dark:border-white/[0.06] bg-white/60 dark:bg-surface-dark/60 overflow-hidden">' +
-          '<div class="timeline-playhead pointer-events-none absolute top-0 bottom-0 w-0.5 bg-cyan-400/90 z-10"></div>' +
-          '<div class="flex items-center gap-2">' +
-            '<span class="w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-[9px] text-cyan-500 shrink-0">&#9654;</span>' +
-            '<div class="h-2.5 flex-1 rounded bg-slate-300/70 dark:bg-white/[0.08] relative overflow-hidden">' +
-              '<div class="absolute left-[10%] w-[55%] h-full rounded bg-cyan-500/45"></div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="grid grid-cols-4 gap-1.5">' +
-            '<div class="h-2 col-span-2 rounded bg-emerald-500/30 border border-emerald-500/40"></div>' +
-            '<div class="h-2 col-span-1 rounded bg-cyan-500/25 border border-cyan-500/35"></div>' +
-            '<div class="h-2 col-span-1 rounded bg-slate-300/60 dark:bg-white/[0.06]"></div>' +
-          '</div>' +
-          '<div class="flex items-end gap-1 h-3 pt-0.5">' +
-            '<span class="wave-bar flex-1 h-2 rounded-sm bg-cyan-500/45" style="animation-delay:0ms"></span>' +
-            '<span class="wave-bar flex-1 h-3 rounded-sm bg-emerald-500/45" style="animation-delay:140ms"></span>' +
-            '<span class="wave-bar flex-1 h-1.5 rounded-sm bg-cyan-500/45" style="animation-delay:280ms"></span>' +
-            '<span class="wave-bar flex-1 h-2.5 rounded-sm bg-emerald-500/45" style="animation-delay:420ms"></span>' +
-            '<span class="wave-bar flex-1 h-3 rounded-sm bg-cyan-500/45" style="animation-delay:180ms"></span>' +
-            '<span class="wave-bar flex-1 h-2 rounded-sm bg-emerald-500/45" style="animation-delay:320ms"></span>' +
-            '<span class="wave-bar flex-1 h-2.5 rounded-sm bg-cyan-500/45" style="animation-delay:90ms"></span>' +
-          '</div>' +
-        '</div>'
-      : '<div class="space-y-2 my-auto py-2">' +
-          '<div class="h-2.5 w-3/5 rounded bg-emerald-500/20 border border-emerald-500/30"></div>' +
-          '<div class="h-2 w-4/5 rounded bg-slate-300/70 dark:bg-white/[0.07]"></div>' +
-          '<div class="h-2 w-2/3 rounded bg-slate-300/50 dark:bg-white/[0.05]"></div>' +
-        '</div>';
-
     return (
-      '<div class="w-full h-full flex flex-col justify-between p-4 bg-slate-100/70 dark:bg-canvas-dark/90 select-none">' +
-        '<div class="flex items-center justify-between">' +
-          '<div class="flex items-center gap-1.5">' +
-            '<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-white/15"></span>' +
-            '<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-white/15"></span>' +
-            '<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-white/15"></span>' +
-          '</div>' +
-          '<span class="text-[10px] font-mono text-slate-400 dark:text-slate-500">' + escapeHtml(typeLabel) + '</span>' +
-        '</div>' +
-        middleBlock +
-        '<div class="flex items-center justify-between text-[10px] font-mono text-slate-400 dark:text-slate-500">' +
-          '<span>' + escapeHtml(project.deliverable || 'Production Build') + '</span>' +
-          '<span class="text-emerald-600 dark:text-emerald-400">' + (isVideoPreview ? 'Reel / Video Ready' : 'Screenshot / GIF Ready') + '</span>' +
-        '</div>' +
-      '</div>'
+      '<span class="w-full h-full flex items-center justify-center bg-slate-100 dark:bg-canvas-dark p-4">' +
+        '<span class="font-mono text-[10px] text-slate-500 text-center leading-snug">' +
+        escapeHtml(pField(project, 'deliverable') || title) +
+        '</span>' +
+      '</span>'
     );
   }
 
-  // 7. Render Projects Grid
-  function renderProjects(filterCategory) {
+  // 7. Render Projects (resume-style rows)
+  function renderProjects() {
     if (!projectsGrid) return;
 
-    const filtered =
-      filterCategory === 'All'
-        ? allProjects
-        : allProjects.filter(function (p) {
-            return p.category === filterCategory;
-          });
+    const total = allProjects.length;
+    const visible = showAllProjects ? allProjects : allProjects.slice(0, FEATURED_COUNT);
 
     if (projectCountEl) {
       const countFn = dict().countText;
       projectCountEl.textContent =
         typeof countFn === 'function'
-          ? countFn(filtered.length, allProjects.length)
-          : 'Showing ' + filtered.length + ' of ' + allProjects.length + ' projects';
+          ? countFn(visible.length, total)
+          : 'Showing ' + visible.length + ' of ' + total + ' projects';
     }
 
-    if (filtered.length === 0) {
+    if (showAllBtn) {
+      const expandable = total > FEATURED_COUNT;
+      showAllBtn.classList.toggle('hidden', !expandable);
+      if (expandable) {
+        const labelFn = dict().showAllProjects;
+        showAllBtn.textContent =
+          showAllProjects
+            ? t('showLessProjects')
+            : typeof labelFn === 'function'
+              ? labelFn(total)
+              : 'Show all ' + total + ' projects';
+        showAllBtn.setAttribute('aria-expanded', String(showAllProjects));
+      }
+    }
+
+    if (total === 0) {
       projectsGrid.innerHTML =
-        '<div class="col-span-full py-12 text-center text-sm font-mono text-slate-500">' +
+        '<div class="py-12 text-center text-sm font-mono text-slate-500">' +
         escapeHtml(t('emptyCategory')) +
         '</div>';
       return;
     }
 
-    projectsGrid.innerHTML = filtered
-      .map(function (project) {
+    const rowsHtml = visible
+      .map(function (project, index) {
         const title = pField(project, 'title');
-        const problem = pField(project, 'problem');
-        const solution = pField(project, 'solution');
+        const deliverable = pField(project, 'deliverable');
         const catLabel = categoryLabel(project.category);
+        const stackList = project.stack || [];
 
-        const stackHtml = (project.stack || [])
+        const stackHtml = stackList
+          .slice(0, 3)
           .map(function (tech) {
             return '<span class="tag-badge" dir="ltr">' + escapeHtml(tech) + '</span>';
           })
           .join('');
-
-        const githubLink = project.githubUrl
-          ? '<a href="' +
-            escapeHtml(project.githubUrl) +
-            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">' +
-            escapeHtml(t('cardGithub')) +
-            '</a>'
-          : '';
-
-        const liveLink = project.liveUrl
-          ? '<a href="' +
-            escapeHtml(project.liveUrl) +
-            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">' +
-            escapeHtml(t('cardLive')) +
-            '</a>'
-          : '';
-
-        const videoLink = project.videoUrl
-          ? isDirectVideoUrl(project.videoUrl)
-            ? '<button type="button" data-watch-video="' +
-              escapeHtml(project.id) +
-              '" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors cursor-pointer">' +
-              escapeHtml(t('cardWatchVideo')) +
-              '</button>'
-            : '<a href="' +
-              escapeHtml(project.videoUrl) +
-              '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors">' +
-              escapeHtml(t('cardWatchVideo')) +
-              '</a>'
-          : '';
+        const extraCount = stackList.length - 3;
+        const extraHtml =
+          extraCount > 0
+            ? '<span class="text-[11px] font-mono text-slate-500 dark:text-slate-500" dir="ltr">+' +
+              escapeHtml(formatYear(String(extraCount))) +
+              '</span>'
+            : '';
 
         return (
-          '<article class="card-surface group rounded-xl overflow-hidden flex flex-col justify-between">' +
-            '<div>' +
-              '<button type="button" data-case-study="' + escapeHtml(project.id) + '" aria-label="' + escapeHtml(title) + '" class="block w-full h-48 border-b border-slate-200/80 dark:border-white/[0.06] overflow-hidden text-start cursor-pointer">' +
-                renderPreviewGraphic(project) +
-              '</button>' +
-              '<div class="p-6">' +
-                '<div class="flex items-center justify-between gap-2 mb-2.5">' +
-                  '<span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">' + escapeHtml(catLabel) + '</span>' +
-                  '<span class="text-[11px] font-mono text-slate-400 dark:text-slate-500">' + escapeHtml(formatYear(project.year || '')) + '</span>' +
-                '</div>' +
-                '<h3 class="text-lg font-semibold text-slate-900 dark:text-white leading-snug">' +
-                  escapeHtml(title) +
-                '</h3>' +
-                '<div class="mt-4 space-y-2.5 text-sm leading-relaxed">' +
-                  '<p class="text-slate-600 dark:text-slate-400"><span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-500 me-1.5">' + escapeHtml(t('cardProblem')) + '</span>' + escapeHtml(problem) + '</p>' +
-                  '<p class="text-slate-700 dark:text-slate-300"><span class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 me-1.5">' + escapeHtml(t('cardSolution')) + '</span>' + escapeHtml(solution) + '</p>' +
-                '</div>' +
-                '<div class="mt-4 flex flex-wrap gap-1.5">' + stackHtml + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="px-6 py-3.5 border-t border-slate-200/80 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-3 bg-slate-50/60 dark:bg-white/[0.015]">' +
-              '<div class="flex items-center gap-4">' +
-                githubLink +
-                liveLink +
-                videoLink +
-              '</div>' +
-              '<button type="button" data-case-study="' + escapeHtml(project.id) + '" class="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">' + escapeHtml(t('cardCaseStudy')) + '</button>' +
-            '</div>' +
-          '</article>'
+          '<button type="button" data-case-study="' +
+          escapeHtml(project.id) +
+          '" aria-label="' +
+          escapeHtml(title) +
+          ' — ' +
+          escapeHtml(t('cardCaseStudy')) +
+          '" class="work-row reveal group text-start cursor-pointer" style="--reveal-delay:' +
+          Math.min(index, 5) * 50 +
+          'ms">' +
+            '<span class="work-thumb">' +
+              renderPreviewGraphic(project) +
+            '</span>' +
+            '<span class="min-w-0 flex-1">' +
+              '<span class="flex items-start justify-between gap-3">' +
+                '<span class="min-w-0 flex-1">' +
+                  '<span class="block text-[11px] font-mono">' +
+                    '<span class="text-emerald-600 dark:text-emerald-400">' + escapeHtml(catLabel) + '</span>' +
+                    '<span class="text-slate-300 dark:text-white/20" aria-hidden="true"> · </span>' +
+                    '<span class="text-slate-500 dark:text-slate-500">' + escapeHtml(formatYear(project.year || '')) + '</span>' +
+                  '</span>' +
+                  '<span class="block mt-1 text-[15px] font-semibold leading-snug text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">' +
+                    escapeHtml(title) +
+                  '</span>' +
+                  '<span class="block mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">' +
+                    escapeHtml(deliverable) +
+                  '</span>' +
+                  '<span class="mt-2.5 flex flex-wrap items-center gap-1.5">' +
+                    stackHtml +
+                    extraHtml +
+                  '</span>' +
+                '</span>' +
+                '<span class="hidden sm:block shrink-0 text-xs font-mono text-slate-400 dark:text-slate-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors pt-0.5" aria-hidden="true">' +
+                  escapeHtml(t('cardCaseStudy')) +
+                '</span>' +
+              '</span>' +
+            '</span>' +
+          '</button>'
         );
       })
       .join('');
 
-    projectsGrid.querySelectorAll('[data-case-study]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const id = btn.getAttribute('data-case-study');
-        if (id) openModal(id, false);
-      });
-    });
+    const ctaHtml =
+      '<a href="#contact" class="work-row work-cta reveal group items-center cursor-pointer">' +
+        '<span class="min-w-0 flex-1">' +
+          '<span class="block text-[15px] font-semibold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">' +
+            escapeHtml(t('cardCtaTitle')) +
+          '</span>' +
+          '<span class="block mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">' +
+            escapeHtml(t('cardCtaDesc')) +
+          '</span>' +
+        '</span>' +
+        '<span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">' +
+          escapeHtml(t('cardCtaBtn')) +
+        '</span>' +
+      '</a>';
 
-    projectsGrid.querySelectorAll('[data-watch-video]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const id = btn.getAttribute('data-watch-video');
-        if (id) openModal(id, true);
+    projectsGrid.innerHTML = rowsHtml + ctaHtml;
+    const newReveals = projectsGrid.querySelectorAll('.reveal');
+    if (firstRenderDone) {
+      newReveals.forEach(function (el) {
+        el.classList.add('is-visible');
       });
+    } else {
+      revealElements(newReveals);
+      firstRenderDone = true;
+    }
+  }
+
+  // 8. Show all projects
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', function () {
+      showAllProjects = !showAllProjects;
+      renderProjects();
+      if (!showAllProjects) {
+        const gridTop = projectsGrid.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: gridTop, behavior: 'smooth' });
+      }
     });
   }
 
-  // 8. Filter Pills
-  filterButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      activeFilter = btn.getAttribute('data-filter') || 'All';
-      filterButtons.forEach(function (b) {
-        const isSelected = b === btn;
-        b.classList.toggle('active', isSelected);
-        b.setAttribute('aria-selected', String(isSelected));
-      });
-      renderProjects(activeFilter);
+  // 8b. Scroll reveal
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let revealObserver = null;
+
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -40px 0px', threshold: 0.1 }
+    );
+  }
+
+  function revealElements(nodes) {
+    nodes.forEach(function (el) {
+      if (revealObserver) {
+        revealObserver.observe(el);
+      } else {
+        el.classList.add('is-visible');
+      }
     });
+  }
+
+  revealElements(document.querySelectorAll('.reveal'));
+
+  // Delegated clicks for case-study buttons (hero preview + project cards)
+  document.addEventListener('click', function (e) {
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
+    const watch = target.closest('[data-watch-video]');
+    if (watch) {
+      const id = watch.getAttribute('data-watch-video');
+      if (id) openModal(id, true);
+      return;
+    }
+    const study = target.closest('[data-case-study]');
+    if (study) {
+      const id = study.getAttribute('data-case-study');
+      if (id) openModal(id, false);
+    }
   });
 
   // 9. Case Study Modal
@@ -706,7 +690,7 @@
       linksHtml +=
         '<a href="' +
         escapeHtml(project.videoUrl) +
-        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-colors">' +
+        '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">' +
         escapeHtml(t('cardWatchVideo')) +
         '</a>';
     }
@@ -746,33 +730,7 @@
     }
   });
 
-  // 10. Hero Interactive Showcase Tabs
-  const showcaseTabs = document.querySelectorAll('[data-showcase-tab]');
-  const showcasePanels = {
-    automation: document.getElementById('showcase-panel-automation'),
-    web: document.getElementById('showcase-panel-web'),
-    motion: document.getElementById('showcase-panel-motion'),
-  };
-
-  showcaseTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      const target = tab.getAttribute('data-showcase-tab');
-      showcaseTabs.forEach(function (t) {
-        const isActive = t === tab;
-        t.classList.toggle('active', isActive);
-        t.setAttribute('aria-selected', String(isActive));
-      });
-      Object.keys(showcasePanels).forEach(function (key) {
-        const panel = showcasePanels[key];
-        if (!panel) return;
-        const show = key === target;
-        panel.classList.toggle('hidden', !show);
-        panel.classList.toggle('flex', show);
-      });
-    });
-  });
-
-  // 11. Load projects.json
+  // 10. Load projects.json
   fetch('./projects.json')
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -781,7 +739,7 @@
     .then(function (data) {
       if (!Array.isArray(data)) throw new Error('Invalid JSON structure');
       allProjects = data;
-      renderProjects(activeFilter);
+      renderProjects();
     })
     .catch(function () {
       if (projectsGrid) {
