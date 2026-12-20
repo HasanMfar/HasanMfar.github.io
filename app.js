@@ -36,8 +36,32 @@
   let showAllProjects = false;
   let firstRenderDone = false;
   const FEATURED_COUNT = 6;
+  let activeCatFilter = null;
   let activeModalProjectId = null;
   let currentLang = html.getAttribute('lang') === 'fa' ? 'fa' : 'en';
+
+  // Deep-link filters used by outreach pitches (?cat=python|web|wordpress|video|design#projects)
+  const CATEGORY_FILTERS = {
+    python: ['Python & Automation'],
+    web: ['Web Apps & Bots'],
+    wordpress: ['WordPress & WooCommerce'],
+    video: ['Video & Motion'],
+    design: ['Design & Print', 'Graphic Design & UI'],
+  };
+
+  function readCategoryFilter() {
+    try {
+      const raw = String(new URLSearchParams(window.location.search).get('cat') || '')
+        .toLowerCase()
+        .trim();
+      if (!raw || !Object.prototype.hasOwnProperty.call(CATEGORY_FILTERS, raw)) return null;
+      return { key: raw, categories: CATEGORY_FILTERS[raw] };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  activeCatFilter = readCategoryFilter();
 
   function dict() {
     const map = window.PORTFOLIO_I18N || {};
@@ -345,7 +369,17 @@
     if (!projectsGrid) return;
 
     const total = allProjects.length;
-    const visible = showAllProjects ? allProjects : allProjects.slice(0, FEATURED_COUNT);
+    const filteredProjects = activeCatFilter
+      ? allProjects.filter(function (project) {
+          return activeCatFilter.categories.indexOf(String(project.category || '')) !== -1;
+        })
+      : null;
+    const isFiltered = Boolean(filteredProjects && filteredProjects.length > 0);
+    const visible = isFiltered
+      ? filteredProjects
+      : showAllProjects
+        ? allProjects
+        : allProjects.slice(0, FEATURED_COUNT);
 
     if (projectCountEl) {
       const countFn = dict().countText;
@@ -356,7 +390,7 @@
     }
 
     if (showAllBtn) {
-      const expandable = total > FEATURED_COUNT;
+      const expandable = !isFiltered && total > FEATURED_COUNT;
       showAllBtn.classList.toggle('hidden', !expandable);
       if (expandable) {
         const labelFn = dict().showAllProjects;
