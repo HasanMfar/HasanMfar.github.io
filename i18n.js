@@ -63,8 +63,8 @@
       contactLaborXBtn: 'Open profile',
       contactKarlancerBtn: 'Karlancer',
       contactMore: 'More ways to reach me',
-      contactRedditLabel: 'Reddit (u/curious-quick-fox) ↗',
-      contactReddit2Label: 'Reddit (u/xoiri) ↗',
+      contactRedditLabel: 'Reddit (u/xoiri) ↗',
+      contactRedditBackupLabel: 'Reddit backup (u/curious-quick-fox) ↗',
       btnCopy: 'Copy',
       btnEmail: 'Email',
 
@@ -174,8 +174,8 @@
       contactLaborXBtn: 'پونیشا',
       contactKarlancerBtn: 'کارلنسر',
       contactMore: 'راه‌های دیگر ارتباط',
-      contactRedditLabel: 'ردیت (u/curious-quick-fox) ↗',
-      contactReddit2Label: 'ردیت (u/xoiri) ↗',
+      contactRedditLabel: 'ردیت (u/xoiri) ↗',
+      contactRedditBackupLabel: 'ردیت پشتیبان (u/curious-quick-fox) ↗',
       btnCopy: 'کپی',
       btnEmail: 'ایمیل',
 

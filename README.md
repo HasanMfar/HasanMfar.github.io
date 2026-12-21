@@ -25,7 +25,7 @@ Current contact details live in `index.html` and `app.js` (`applyLanguage`). The
 - `@HasanMfar` / `https://t.me/HasanMfar` — Telegram handle (Hero CTA, Contact card, Footer)
 - `https://laborx.com/freelancers/users/id482323` — LaborX profile (EN escrow strip, Contact card, Footer)
 - `https://cryptotask.org/`, `https://ponisha.ir`, `https://www.karlancer.com` — Escrow platforms (EN: LaborX + CryptoTask, FA: Ponisha + Karlancer)
-- `u/curious-quick-fox`, `u/xoiri` — Reddit usernames
+- `u/xoiri` — main Reddit username; `u/curious-quick-fox` — backup Reddit username
 - `vibequest.was.taken@gmail.com` — Email used by the Contact copy button
 - `HasanMfar` / `https://github.com/HasanMfar` — GitHub username (already set)
 - `https://hasanmfar.github.io/` — Live GitHub Pages URL in the `<meta property="og:...">` and `<meta name="twitter:...">` tags
