@@ -64,6 +64,7 @@
       contactKarlancerBtn: 'Karlancer',
       contactMore: 'More ways to reach me',
       contactRedditLabel: 'Reddit (u/curious-quick-fox) ↗',
+      contactReddit2Label: 'Reddit (u/xoiri) ↗',
       btnCopy: 'Copy',
       btnEmail: 'Email',
 
@@ -174,6 +175,7 @@
       contactKarlancerBtn: 'کارلنسر',
       contactMore: 'راه‌های دیگر ارتباط',
       contactRedditLabel: 'ردیت (u/curious-quick-fox) ↗',
+      contactReddit2Label: 'ردیت (u/xoiri) ↗',
       btnCopy: 'کپی',
       btnEmail: 'ایمیل',
 

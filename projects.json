@@ -483,5 +483,44 @@
       ],
       "architecture": "Mirrored RTL Motion Comps -> Persian UI Data Layer -> 60fps Mastering -> 9.1 MB Faststart MP4"
     }
+  },
+  {
+    "id": "video-editing-short-form-archive",
+    "title": "Short-Form Video Editing & Bilingual Localization Archive (EN / FA)",
+    "category": "Video & Motion",
+    "year": "2025",
+    "deliverable": "16+ Edited Reels / Shorts + Custom Cover Graphics",
+    "problem": "Creators and brands repurposing podcasts, commentary, and educational clips needed high-retention vertical edits, kinetic captions, custom cover frames, and accurate English/Persian localization.",
+    "solution": "Curated a public archive of earlier short-form video edits spanning podcast clips (Naval Ravikant, Huberman, Harari), Matrix & market-commentary reels, commercial translation edits, and matching cover designs.",
+    "stack": [
+      "Video Editing",
+      "Short-Form Reels",
+      "Kinetic Captions",
+      "EN / FA Localization",
+      "Cover Design"
+    ],
+    "highlights": [
+      "Includes bilingual English and Persian podcast/commentary clips (Huberman, Harari, Naval Ravikant) with bold retention captions and pacing cuts.",
+      "Features themed vertical reels (Matrix, market-panic commentary, Harmonea) plus a Persian commercial localization edit.",
+      "Paired with custom-designed Instagram Story graphics and vertical cover thumbnails in a publicly viewable Google Drive archive."
+    ],
+    "architecture": "Source Footage -> Retention Cuts & Audio Cleanup -> Bilingual Captions & Styling -> Custom Covers -> Delivery Archive",
+    "image": "./assets/video-editing-archive.jpg",
+    "previewType": "video",
+    "githubUrl": "",
+    "liveUrl": "",
+    "videoUrl": "https://drive.google.com/drive/folders/1qmj2ikI8e6kBgvxC5jMdRsuOM6cbKXJB?usp=drive_link",
+    "fa": {
+      "title": "آرشیو تدوین ویدیوهای کوتاه و بومی‌سازی دوزبانه (فارسی / انگلیسی)",
+      "deliverable": "۱۶+ ریلز و شورتس تدوین‌شده + طراحی کاورهای اختصاصی",
+      "problem": "تولیدکنندگان محتوا و برندها برای بازنشر پادکست‌ها، کلیپ‌های تحلیلی و آموزشی نیازمند تدوین پرتحریک عمودی، زیرنویس متحرک، کاور اختصاصی و بومی‌سازی دقیق فارسی و انگلیسی بودند.",
+      "solution": "گردآوری آرشیو عمومی از نمونه‌کارهای پیشین تدوین شامل کلیپ‌های پادکست (ناوال راویکانت، اندرو هوبرمن، هراری)، ریلزهای موضوعی ماتریکس و بازار مالی، پروژه ترجمه تبلیغاتی و کاورهای هم‌سبک.",
+      "highlights": [
+        "شامل کلیپ‌های دوزبانه انگلیسی و فارسی از پادکست‌ها و سخنرانی‌ها (هوبرمن، هراری، ناوال) با کات‌های دقیق و زیرنویس‌های خوانا.",
+        "شامل ریلزهای موضوعی عمودی (ماتریکس، استرس ریزش بازار، Harmonea) و نمونه بومی‌سازی تبلیغاتی فارسی.",
+        "همراه با کاورهای اختصاصی ریلز و استوری اینستاگرام در یک پوشه عمومی و قابل مشاهده در گوگل درایو."
+      ],
+      "architecture": "Source Footage -> Retention Cuts & Audio Cleanup -> Bilingual Captions & Styling -> Custom Covers -> Delivery Archive"
+    }
   }
 ]
